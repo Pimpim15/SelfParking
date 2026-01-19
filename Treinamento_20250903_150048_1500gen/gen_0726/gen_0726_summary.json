@@ -1,0 +1,29 @@
+﻿{
+    "generation": 726,
+    "popSize": 50,
+    "elite": 2,
+    "hidden": [
+        32,
+        16,
+        8
+    ],
+    "timeScale": 5.0,
+    "bestFitness": 474.73187255859377,
+    "meanFitness": 266.81219482421877,
+    "medianFitness": 450.04156494140627,
+    "stdevFitness": 208.2186279296875,
+    "parkedRate": 0.5400000214576721,
+    "collisionRate": 0.1599999964237213,
+    "meanTimeAlive": 11.592011451721192,
+    "meanDistance": 7.076119899749756,
+    "meanLateralError": 1.2619062662124634,
+    "meanHeadingAlign": 0.7503857612609863,
+    "meanDirAlign": 0.9307495355606079,
+    "savedNetworks": [
+        "C:/Users/micae/AppData/LocalLow/DefaultCompany/SelfParking\\SelfParkingLogs\\SelfParkingGA_20250903_150048\\gen_0726\\gen_0726_best_1NN.json",
+        "C:/Users/micae/AppData/LocalLow/DefaultCompany/SelfParking\\SelfParkingLogs\\SelfParkingGA_20250903_150048\\gen_0726\\gen_0726_best_2NN.json",
+        "C:/Users/micae/AppData/LocalLow/DefaultCompany/SelfParking\\SelfParkingLogs\\SelfParkingGA_20250903_150048\\gen_0726\\gen_0726_best_3NN.json"
+    ],
+    "top1TrajectoryPath": "C:/Users/micae/AppData/LocalLow/DefaultCompany/SelfParking\\SelfParkingLogs\\SelfParkingGA_20250903_150048\\gen_0726\\gen_0726_top1_traj.json",
+    "agentsCsvPath": "C:/Users/micae/AppData/LocalLow/DefaultCompany/SelfParking\\SelfParkingLogs\\SelfParkingGA_20250903_150048\\gen_0726\\gen_0726_agents.csv"
+}

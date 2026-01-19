@@ -1,0 +1,84 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Chen et al. 2024]{chen2024}
+\abntrefinfo{Chen et al.}{CHEN et al.}{2024}
+{CHEN, M. et al. Parking path tracking with risk-averse fast nonlinear model
+  predictive control.
+\emph{EURASIP Journal on Image and Video Processing}, 2024.}
+
+\bibitem[Ghatta, Zenhari e Monadjemi 2024]{ghatta2024}
+\abntrefinfo{Ghatta, Zenhari e Monadjemi}{GHATTA; ZENHARI; MONADJEMI}{2024}
+{GHATTA, S.; ZENHARI, M.; MONADJEMI, A. Automatic robot car parallel parking
+  system using self-organising maps.
+\emph{WIT Transactions on Engineering Sciences}, v.~136, 2024.}
+
+\bibitem[Huang et al. 2018]{huang2018}
+\abntrefinfo{Huang et al.}{HUANG et al.}{2018}
+{HUANG, S. et al. \emph{Visual semantic mapping for indoor parking lots}. 2018.
+  ArXiv:1809.09929.}
+
+\bibitem[Jo, Ha e Hwang 2023]{jo2023}
+\abntrefinfo{Jo, Ha e Hwang}{JO; HA; HWANG}{2023}
+{JO, Y.; HA, J.; HWANG, S. Survey of technology in autonomous valet parking
+  system.
+\emph{International Journal of Automotive Technology}, v.~24, 2023.}
+
+\bibitem[Khalid et al. 2023]{khalid2023}
+\abntrefinfo{Khalid et al.}{KHALID et al.}{2023}
+{KHALID, M. et al. Deep reinforcement learning-based long-range autonomous
+  valet parking for smart cities.
+\emph{Sustainable Cities and Society}, 2023.}
+
+\bibitem[Kim e Huh 2023]{kim2023}
+\abntrefinfo{Kim e Huh}{KIM; HUH}{2023}
+{KIM, D.; HUH, K. Neural motion planning for autonomous parking.
+\emph{International Journal of Control, Automation and Systems}, 2023.}
+
+\bibitem[L. et al. 2021]{maoyue2021}
+\abntrefinfo{L. et al.}{L. et al.}{2021}
+{L., M. et al. Parallel parking path planning and tracking control based on
+  adaptive algorithms.
+\emph{International Journal of Automotive Technology}, 2021.}
+
+\bibitem[Lee, Lin e Shiu 2009]{lee2009}
+\abntrefinfo{Lee, Lin e Shiu}{LEE; LIN; SHIU}{2009}
+{LEE, C.-K.; LIN, C.-L.; SHIU, B.-M. Autonomous vehicle parking using hybrid
+  artificial intelligent approach.
+\emph{Journal of Intelligent \& Robotic Systems}, v.~56, p. 319--343, 2009.}
+
+\bibitem[Maravall e Lope 2007]{maravall2007}
+\abntrefinfo{Maravall e Lope}{MARAVALL; LOPE}{2007}
+{MARAVALL, D.; LOPE, J. de. Multi-objective dynamic optimization with genetic
+  algorithms for automatic parking.
+\emph{Soft Computing}, v.~11, p. 249--257, 2007.}
+
+\bibitem[Yu, Zhou e Li 2021]{yu2021}
+\abntrefinfo{Yu, Zhou e Li}{YU; ZHOU; LI}{2021}
+{YU, G.; ZHOU, Z.; LI, L. Trajectory optimization and tracking for automatic
+  parking based on rbf neural network.
+\emph{Applied Sciences}, 2021.}
+
+\bibitem[Zhang et al. 2022]{zhang2022}
+\abntrefinfo{Zhang et al.}{ZHANG et al.}{2022}
+{ZHANG, B. et al. Research on path planning and tracking control of automatic
+  parking system.
+\emph{World Electric Vehicle Journal}, v.~13, 2022.}
+
+\bibitem[Zhao e Jr. 2005]{zhao2005}
+\abntrefinfo{Zhao e Jr.}{ZHAO; JR.}{2005}
+{ZHAO, Y.; JR., E. G.~C. Robust automatic parallel parking in tight spaces via
+  fuzzy logic.
+\emph{Robotics and Autonomous Systems}, v.~51, n.~2--3, p. 111--127, 2005.}
+
+\bibitem[Zhao et al. 2019]{zhao2019}
+\abntrefinfo{Zhao et al.}{ZHAO et al.}{2019}
+{ZHAO, Y. et al. Visual semantic landmark-based robust mapping and localization
+  for autonomous vehicles in the parking lot.
+\emph{Sensors}, v.~19, 2019.}
+
+\end{thebibliography}

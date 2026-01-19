@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.15805337, g: 0.19748345, b: 0.27520585, a: 1}
+  m_IndirectSpecularColor: {r: 0.15805513, g: 0.19748631, b: 0.2752093, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -159,7 +159,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -5948185314239733953, guid: 3e110e20fbaa9bb4daab6fea9335cc68, type: 3}
       propertyPath: timeScale
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -5948185314239733953, guid: 3e110e20fbaa9bb4daab6fea9335cc68, type: 3}
       propertyPath: testNoisePos
@@ -171,11 +171,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5948185314239733953, guid: 3e110e20fbaa9bb4daab6fea9335cc68, type: 3}
       propertyPath: evaluateTrials
-      value: 1000
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -5948185314239733953, guid: 3e110e20fbaa9bb4daab6fea9335cc68, type: 3}
       propertyPath: evaluateOnStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5948185314239733953, guid: 3e110e20fbaa9bb4daab6fea9335cc68, type: 3}
       propertyPath: evaluateJsonPath

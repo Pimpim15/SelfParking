@@ -1,0 +1,229 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(Monografia_SelfParking_abntex2.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-04>
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/abntex2\abntex2.cls
+Document Class: abntex2 2018/11/24 v-1.9.7 abnTeX2
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/memoir\memoir.cls
+Document Class: memoir 2025/11/04 v3.8.4b configurable book, report, article do
+cument class
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/xpatch\xpatch.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpars
+e.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/memoir\mem12.clo)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\dcolumn.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\delarray.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)))) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty
+) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\shortvrb.sty))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/textcase\textcase.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro
+.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\atveryend-ltx.sty)
+
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/memoir\memhfixc.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bookmark.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bkm-pdftex.def
+)) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.l
+df)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french.l
+df
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french3.
+ldf))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/babel-spanish\spanish.l
+df)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/babel-portuges\brazil.l
+df))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/es\babel
+-spanish.tex)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/fr\babel
+-french.tex)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
+-english.tex)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/carlisle\scalefnt.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty)
+
+******************************************************
+Stock height and width: 845.04684pt by 597.50787pt
+Top and edge trims: 0pt and 0pt
+Page height and width: 845.04684pt by 597.50787pt
+Text height and width: 708pt by 455pt
+Spine and edge margins: 85.35826pt and 56.9055pt
+Upper and lower margins: 85.35826pt and 51.68858pt
+Headheight and headsep: 14.5pt and 19.8738pt
+Footskip: 30pt
+Columnsep and columnseprule: 10pt and 0pt
+Marginparsep and marginparwidth: 7pt and 42.9055pt
+Sidecapsep and sidecapwidth: 7pt and 92pt
+Sidebarhsep and sidebarwidth: 7pt and 92pt
+Sidebarvsep and sidebartopsep: 14.5pt and 0pt
+Sidebarheight: 590.14995pt
+Sidefoothsep and sidefootwidth: 7pt and 92pt
+Sidefootvsep and sidefootheight: 14.5pt and 590.14995pt
+******************************************************
+
+
+Class memoir Warning: \settocpreprocessor is marked deprecated and will be
+(memoir)              removed in 2026, the problem it tried to solve 
+(memoir)              (see manual, section 9.2.3),
+(memoir)              has been fixed in the kernel, and the feature is
+(memoir)              no longer needed. on input line 483.
+
+) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage2e.sty
+
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpageclassi
+c.sty) 
+))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg)))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+)) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\backref.sty
+)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/abntex2\abntex2cite.sty
+
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/abntex2\abntex2abrev.st
+y) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifpdf.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/relsize\relsize.sty))
+Writing index file Monografia_SelfParking_abntex2.idx 
+(Monografia_SelfParking_abntex2.aux)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg))
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd) [1{C:/Use
+rs/micae/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/micae/AppDa
+ta/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] [2]
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.189 
+       [1]
+
+LaTeX Warning: Reference `LastPage' on page 2 undefined on input line 227.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--227
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--227
+
+
+Overfull \hbox (16.6597pt too wide) in paragraph at lines 227--227
+[]  [] 
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--227
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.248 
+       [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14]
+(Monografia_SelfParking_abntex2.lof) [15] [16]
+(Monografia_SelfParking_abntex2.lot) [17] [18] [19] [20] [21{C:/Users/micae/App
+Data/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/micae/App
+Data/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/micae/App
+Data/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}] [22]
+(Monografia_SelfParking_abntex2.toc
+Underfull \vbox (badness 10000) has occurred while \output is active [23])
+[24]
+Cap\'{\i }tulo 1.
+
+Underfull \vbox (badness 10000) has occurred while \output is active [25]
+[26]
+Cap\'{\i }tulo 2.
+[27]
+Underfull \vbox (badness 1286) has occurred while \output is active [28]
+[29]
+
+! LaTeX Error: Unicode character σ (U+03C3)
+               not set up for use with LaTeX.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.481 ...icialmente definimos um desvio padrão σ
+                                                   para a mutação; experim...
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on Monografia_SelfParking_abntex2.log.

@@ -1,0 +1,16 @@
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Ambiente de simulação do estacionamento autônomo em Unity3D.}}{54}{figure.4.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Diagrama da arquitetura do sistema de estacionamento autônomo.}}{58}{figure.4.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Fluxograma do processo de treinamento neuroevolutivo.}}{66}{figure.4.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Múltiplos agentes sendo treinados simultaneamente no ambiente de simulação Unity3D.}}{72}{figure.5.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Vista alternativa do processo de treinamento com diferentes trajetórias sendo exploradas pelos agentes.}}{73}{figure.5.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Evolução do fitness médio da população ao longo das 1500 gerações de treinamento.}}{74}{figure.5.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Evolução da distância média ao alvo (centro da vaga) por geração.}}{74}{figure.5.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Evolução do tempo médio de execução por episódio ao longo das gerações.}}{75}{figure.5.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Evolução do número médio de steps (passos de simulação) por episódio.}}{76}{figure.5.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Taxa de sucesso do controlador em testes com perturbações iniciais (geração 650).}}{77}{figure.5.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Distribuição dos tempos de execução nos testes (boxplot) - controlador da geração 650.}}{78}{figure.5.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Histograma da distribuição do número de passos (steps) nos episódios de teste.}}{78}{figure.5.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Função de distribuição acumulada empírica (ECDF) do número de steps nos testes.}}{79}{figure.5.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Gráfico de dispersão (scatter plot) relacionando número de passos e tempo de execução.}}{80}{figure.5.14}%

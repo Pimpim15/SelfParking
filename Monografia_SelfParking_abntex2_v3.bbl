@@ -1,0 +1,199 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Bishop 2006]{bishop2006}
+\abntrefinfo{Bishop}{BISHOP}{2006}
+{BISHOP, C.~M. \emph{Pattern Recognition and Machine Learning}. [S.l.]:
+  Springer, 2006.}
+
+\bibitem[Chen et al. 2024]{chen2024}
+\abntrefinfo{Chen et al.}{CHEN et al.}{2024}
+{CHEN, M. et al. Parking path tracking with risk-averse fast nonlinear model
+  predictive control.
+\emph{EURASIP Journal on Image and Video Processing}, 2024.}
+
+\bibitem[{DataCamp} 2024]{datacamp2024}
+\abntrefinfo{{DataCamp}}{{DataCamp}}{2024}
+{{DataCamp}. \emph{Perceptrons multicamadas em aprendizado de máquina: um guia
+  abrangente}. 2024. Tutorial online.}
+
+\bibitem[Davis 2023]{davis2023}
+\abntrefinfo{Davis}{DAVIS}{2023}
+{DAVIS, D. \emph{Genetic Algorithms for Neural Network Optimization in
+  Automated Driving Systems: An Application for Scenario Analysis}. 2023. M.Sc.
+  Thesis, Johns Hopkins University.}
+
+\bibitem[Eiben e Smith 2015]{eiben2015}
+\abntrefinfo{Eiben e Smith}{EIBEN; SMITH}{2015}
+{EIBEN, A.~E.; SMITH, J.~E. \emph{Introduction to Evolutionary Computing}. 2.
+  ed. [S.l.]: Springer, 2015.}
+
+\bibitem[Feng e Zhu 2020]{feng2020}
+\abntrefinfo{Feng e Zhu}{FENG; ZHU}{2020}
+{FENG, Z.; ZHU, Y. Evolutionary optimization of neural network controller for
+  autonomous vehicle path tracking. In:  \emph{Proc. of IEEE ICARCV}. [S.l.:
+  s.n.], 2020.}
+
+\bibitem[Figueiredo e Rejaili 2018]{figueiredo2018}
+\abntrefinfo{Figueiredo e Rejaili}{FIGUEIREDO; REJAILI}{2018}
+{FIGUEIREDO, J. M.~P.; REJAILI, R.~P. \emph{Aplicação de algoritmos de
+  aprendizado por reforço para controle de navios em águas restritas}. 2018.
+  Monografia de Graduação, USP.}
+
+\bibitem[Ghatta, Zenhari e Monadjemi 2024]{ghatta2024}
+\abntrefinfo{Ghatta, Zenhari e Monadjemi}{GHATTA; ZENHARI; MONADJEMI}{2024}
+{GHATTA, S.; ZENHARI, M.; MONADJEMI, A. Automatic robot car parallel parking
+  system using self-organising maps.
+\emph{WIT Transactions on Engineering Sciences}, v.~136, 2024.}
+
+\bibitem[Haykin 2009]{haykin2009}
+\abntrefinfo{Haykin}{HAYKIN}{2009}
+{HAYKIN, S. \emph{Neural Networks and Learning Machines}. 3. ed. [S.l.]:
+  Pearson, 2009.}
+
+\bibitem[Huang et al. 2018]{huang2018}
+\abntrefinfo{Huang et al.}{HUANG et al.}{2018}
+{HUANG, S. et al. \emph{Visual semantic mapping for indoor parking lots}. 2018.
+  ArXiv:1809.09929.}
+
+\bibitem[Jo, Ha e Hwang 2023]{jo2023}
+\abntrefinfo{Jo, Ha e Hwang}{JO; HA; HWANG}{2023}
+{JO, Y.; HA, J.; HWANG, S. Survey of technology in autonomous valet parking
+  system.
+\emph{International Journal of Automotive Technology}, v.~24, 2023.}
+
+\bibitem[Júnior 2023]{santos2023}
+\abntrefinfo{Júnior}{JúNIOR}{2023}
+{JúNIOR, E.~S. \emph{Algoritmos Genéticos: O que são? Quando utilizar?}
+  2023. Clube de Estudos ElemarJR.}
+
+\bibitem[Khalid et al. 2023]{khalid2023}
+\abntrefinfo{Khalid et al.}{KHALID et al.}{2023}
+{KHALID, M. et al. Deep reinforcement learning-based long-range autonomous
+  valet parking for smart cities.
+\emph{Sustainable Cities and Society}, 2023.}
+
+\bibitem[Kim e Huh 2023]{kim2023}
+\abntrefinfo{Kim e Huh}{KIM; HUH}{2023}
+{KIM, D.; HUH, K. Neural motion planning for autonomous parking.
+\emph{International Journal of Control, Automation and Systems}, 2023.}
+
+\bibitem[L. et al. 2021]{maoyue2021}
+\abntrefinfo{L. et al.}{L. et al.}{2021}
+{L., M. et al. Parallel parking path planning and tracking control based on
+  adaptive algorithms.
+\emph{International Journal of Automotive Technology}, 2021.}
+
+\bibitem[LaValle 2006]{lavalle2006}
+\abntrefinfo{LaValle}{LAVALLE}{2006}
+{LAVALLE, S.~M. \emph{Planning Algorithms}. [S.l.]: Cambridge University Press,
+  2006. Disponível em: \url{http://planning.cs.uiuc.edu}.}
+
+\bibitem[Lee, Lin e Shiu 2009]{lee2009}
+\abntrefinfo{Lee, Lin e Shiu}{LEE; LIN; SHIU}{2009}
+{LEE, C.-K.; LIN, C.-L.; SHIU, B.-M. Autonomous vehicle parking using hybrid
+  artificial intelligent approach.
+\emph{Journal of Intelligent \& Robotic Systems}, v.~56, p. 319--343, 2009.}
+
+\bibitem[Linden 2006]{linden2006}
+\abntrefinfo{Linden}{LINDEN}{2006}
+{LINDEN, R. Algoritmos genéticos. In:  \emph{Técnicas de Inteligência
+  Computacional}. [S.l.]: PUC-Rio, 2006. cap.~3.}
+
+\bibitem[Maravall e Lope 2007]{maravall2007}
+\abntrefinfo{Maravall e Lope}{MARAVALL; LOPE}{2007}
+{MARAVALL, D.; LOPE, J. de. Multi-objective dynamic optimization with genetic
+  algorithms for automatic parking.
+\emph{Soft Computing}, v.~11, p. 249--257, 2007.}
+
+\bibitem[Mitchell 1998]{mitchell1998}
+\abntrefinfo{Mitchell}{MITCHELL}{1998}
+{MITCHELL, M. \emph{An Introduction to Genetic Algorithms}. [S.l.]: MIT Press,
+  1998.}
+
+\bibitem[Monteiro 2022]{monteiro2022}
+\abntrefinfo{Monteiro}{MONTEIRO}{2022}
+{MONTEIRO, D.~P. \emph{Self-Driving Car with Reinforcement Learning in Unity}.
+  2022. Medium.}
+
+\bibitem[Polack et al. 2017]{polack2017}
+\abntrefinfo{Polack et al.}{POLACK et al.}{2017}
+{POLACK, P. et al. The kinematic bicycle model: A consistent model for planning
+  feasible trajectories for autonomous vehicles?
+\emph{IEEE Intelligent Vehicles Symposium (IV)}, p. 812--818, 2017.}
+
+\bibitem[Rajamani 2012]{rajamani2012}
+\abntrefinfo{Rajamani}{RAJAMANI}{2012}
+{RAJAMANI, R. \emph{Vehicle Dynamics and Control}. 2. ed. [S.l.]: Springer,
+  2012.}
+
+\bibitem[Raju 2020]{raju2020}
+\abntrefinfo{Raju}{RAJU}{2020}
+{RAJU, K. \emph{Autonomous Car Parking using ML-Agents}. 2020. Medium –
+  XRPractices.}
+
+\bibitem[Siegwart, Nourbakhsh e Scaramuzza 2011]{siegwart2011}
+\abntrefinfo{Siegwart, Nourbakhsh e Scaramuzza}{SIEGWART; NOURBAKHSH;
+  SCARAMUZZA}{2011}
+{SIEGWART, R.; NOURBAKHSH, I.~R.; SCARAMUZZA, D. \emph{Introduction to
+  Autonomous Mobile Robots}. 2. ed. [S.l.]: MIT Press, 2011.}
+
+\bibitem[Stanley, D'Ambrosio e Gauci 2009]{stanley2009}
+\abntrefinfo{Stanley, D'Ambrosio e Gauci}{STANLEY; D'AMBROSIO; GAUCI}{2009}
+{STANLEY, K.~O.; D'AMBROSIO, D.~B.; GAUCI, J. A hypercube-based encoding for
+  evolving large-scale neural networks.
+\emph{Artificial Life}, v.~15, n.~2, p. 185--212, 2009.}
+
+\bibitem[Such et al. 2017]{such2017}
+\abntrefinfo{Such et al.}{SUCH et al.}{2017}
+{SUCH, F.~P. et al. Deep neuroevolution: Genetic algorithms are a competitive
+  alternative for training deep neural networks for reinforcement learning.
+\emph{arXiv preprint arXiv:1712.06567}, 2017.}
+
+\bibitem[Sáez et al. 2021]{saez2021}
+\abntrefinfo{Sáez et al.}{SáEZ et al.}{2021}
+{SáEZ, Y. et al. Optimizing car racing strategies with genetic algorithms.
+\emph{Applied Soft Computing}, 2021.}
+
+\bibitem[{Unity Technologies} 2024]{unity2024}
+\abntrefinfo{{Unity Technologies}}{{Unity Technologies}}{2024}
+{{Unity Technologies}. \emph{Unity User Manual 2022.3 (LTS)}.
+[S.l.], 2024. Disponível em:
+  \url{https://docs.unity3d.com/Manual/index.html}.}
+
+\bibitem[{Yokogawa Electric and JSR Corporation} 2022]{yokogawa2022}
+\abntrefinfo{{Yokogawa Electric and JSR Corporation}}{{Yokogawa Electric and
+  JSR Corporation}}{2022}
+{{Yokogawa Electric and JSR Corporation}. \emph{Pela primeira vez no mundo, IA
+  controla de forma autônoma uma planta química por 35 dias}. 2022. Press
+  release, BusinessWire.}
+
+\bibitem[Yu, Zhou e Li 2021]{yu2021}
+\abntrefinfo{Yu, Zhou e Li}{YU; ZHOU; LI}{2021}
+{YU, G.; ZHOU, Z.; LI, L. Trajectory optimization and tracking for automatic
+  parking based on rbf neural network.
+\emph{Applied Sciences}, 2021.}
+
+\bibitem[Zhang et al. 2022]{zhang2022}
+\abntrefinfo{Zhang et al.}{ZHANG et al.}{2022}
+{ZHANG, B. et al. Research on path planning and tracking control of automatic
+  parking system.
+\emph{World Electric Vehicle Journal}, v.~13, 2022.}
+
+\bibitem[Zhao e Jr. 2005]{zhao2005}
+\abntrefinfo{Zhao e Jr.}{ZHAO; JR.}{2005}
+{ZHAO, Y.; JR., E. G.~C. Robust automatic parallel parking in tight spaces via
+  fuzzy logic.
+\emph{Robotics and Autonomous Systems}, v.~51, n.~2--3, p. 111--127, 2005.}
+
+\bibitem[Zhao et al. 2019]{zhao2019}
+\abntrefinfo{Zhao et al.}{ZHAO et al.}{2019}
+{ZHAO, Y. et al. Visual semantic landmark-based robust mapping and localization
+  for autonomous vehicles in the parking lot.
+\emph{Sensors}, v.~19, 2019.}
+
+\end{thebibliography}

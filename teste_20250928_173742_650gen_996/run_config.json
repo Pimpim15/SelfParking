@@ -1,0 +1,14 @@
+﻿{
+    "popSize": 60,
+    "elite": 6,
+    "hidden": [
+        32,
+        16,
+        8
+    ],
+    "timeScale": 1.0,
+    "obstacleMask": 256,
+    "logTrajectoriesTop1": true,
+    "trajectoryMaxSteps": 800,
+    "saveTopNNetworks": 3
+}

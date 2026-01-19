@@ -1,0 +1,1671 @@
+%% abtex2-modelo-trabalho-academico.tex, v-1.9.6 laurocesar
+%% Copyright 2012-2016 by abnTeX2 group at http://www.abntex.net.br/ 
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%% 
+%% The Current Maintainer of this work is the abnTeX2 team, led
+%% by Lauro César Araujo. Further information are available on 
+%% http://www.abntex.net.br/
+%%
+%% This work consists of the files abntex2-modelo-trabalho-academico.tex,
+%% abntex2-modelo-include-comandos and abntex2-modelo-references.bib
+%%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Trabalho Academico (tese de doutorado, dissertacao de
+% mestrado e trabalhos monograficos em geral) em conformidade com 
+% ABNT NBR 14724:2011: Informacao e documentacao - Trabalhos academicos -
+% Apresentacao
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	twoside,			% para impressão em recto e verso. Oposto a oneside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	french,				% idioma adicional para hifenização
+	spanish,			% idioma adicional para hifenização
+	brazil				% o último idioma é o principal do documento
+	]{abntex2}
+
+% ---
+% Pacotes básicos 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern			
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{lastpage}			% Usado pela Ficha catalográfica
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+\usepackage{amsmath}			% para equações matemáticas avançadas
+\usepackage{amssymb}			% para símbolos matemáticos
+\usepackage{dsfont}				% para símbolo de função indicadora
+\usepackage{float}				% para posicionamento preciso de figuras
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc}
+% ---
+
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+
+% --- 
+% CONFIGURAÇÕES DE PACOTES
+% --- 
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO (ajustadas para este trabalho)
+% ---
+\titulo{Estacionamento Autônomo de Veículos em Ambiente Simulado\\
+usando Otimização Evolutiva}
+\autor{Micael de Oliveira Pimpim}
+\local{São José dos Campos -- SP}
+\data{2025}
+\orientador{Prof. Dr. Sergio Ronaldo Barros dos Santos}
+% Não há coorientador neste trabalho. Deixar vazio para evitar exibição indevida.
+\coorientador{}
+\instituicao{% especificar instituição e unidade
+	Universidade Federal de São Paulo -- UNIFESP
+	\par
+	Instituto de Ciência e Tecnologia -- Campus São José dos Campos
+	\par
+	Curso de Engenharia de Computação}
+\tipotrabalho{Monografia}
+% Breve preâmbulo personalizado para a monografia
+\preambulo{Monografia apresentada ao Curso de Engenharia de Computação da
+Universidade Federal de São Paulo (UNIFESP) como requisito parcial para a
+obtenção do título de Engenheiro de Computação.}
+% ---
+
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{trabalho acadêmico}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+%\selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+% \pretextual
+
+% ---
+% Capa
+% ---
+\imprimircapa
+% ---
+
+% ---
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+% ---
+\imprimirfolhaderosto*
+% ---
+
+% ---
+% Inserir a ficha bibliografica
+% ---
+
+% A ficha catalográfica definitiva será fornecida pela biblioteca da universidade
+% após a defesa do trabalho. Quando disponível, substitua este conteúdo pelo comando:
+% \begin{fichacatalografica}
+%     \includepdf{fig_ficha_catalografica.pdf}
+% \end{fichacatalografica}
+
+\begin{fichacatalografica}
+	\sffamily
+	\vspace*{\fill}					% Posição vertical
+	\begin{center}					% Minipage Centralizado
+	\fbox{\begin{minipage}[c][8cm]{13.5cm}		% Largura
+	\small
+	\imprimirautor
+    
+	\hspace{0.5cm} \imprimirtitulo  / \imprimirautor. --
+	\imprimirlocal, \imprimirdata.
+    
+	\hspace{0.5cm} \pageref{LastPage} p. : il. color. ; 30 cm.\\
+    
+	\hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
+    
+	\hspace{0.5cm}
+	\parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
+	\imprimirdata.}\\
+    
+	\hspace{0.5cm}
+		1. Controle Autônomo.
+		2. Redes Neurais Artificiais.
+		3. Algoritmos Genéticos.
+		I. Universidade Federal de São Paulo.
+		II. Instituto de Ciência e Tecnologia.
+		III. Engenharia de Computação.
+		IV. Estacionamento Autônomo.
+	\end{minipage}}
+	\end{center}
+\end{fichacatalografica}
+% ---
+
+% Errata removed — not applicable for this monografia. If you have a
+% scanned ficha catalográfica or errata PDF, include it with \includepdf.
+% ---
+
+% ---
+% Inserir folha de aprovação
+% ---
+
+% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
+% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
+% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
+% imagem da página assinada pela banca com o comando abaixo:
+%
+% \includepdf{folhadeaprovacao_final.pdf}
+%
+\begin{folhadeaprovacao}
+
+  \begin{center}
+    {\ABNTEXchapterfont\large\imprimirautor}
+
+    \vspace*{\fill}\vspace*{\fill}
+    \begin{center}
+      \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+    \end{center}
+    \vspace*{\fill}
+    
+    \hspace{.45\textwidth}
+    \begin{minipage}{.5\textwidth}
+        \imprimirpreambulo
+    \end{minipage}%
+    \vspace*{\fill}
+   \end{center}
+        
+   Trabalho aprovado. \imprimirlocal, \_\_\_ de \_\_\_\_\_\_\_\_\_\_\_\_ de 2025:
+
+   \assinatura{\textbf{\imprimirorientador} \\ Orientador} 
+   \assinatura{\textbf{Membro da Banca} \\ Examinador 1}
+   \assinatura{\textbf{Membro da Banca} \\ Examinador 2}
+   %\assinatura{\textbf{Professor} \\ Convidado 3}
+   %\assinatura{\textbf{Professor} \\ Convidado 4}
+      
+   \begin{center}
+    \vspace*{0.5cm}
+    {\large\imprimirlocal}
+    \par
+    {\large\imprimirdata}
+    \vspace*{1cm}
+  \end{center}
+  
+\end{folhadeaprovacao}
+% ---
+
+% ---
+% Dedicatória
+% ---
+\begin{dedicatoria}
+   \vspace*{\fill}
+   \centering
+   \noindent
+   \textit{Dedico este trabalho à minha família,\\
+   pelo apoio incondicional durante toda a jornada acadêmica.} \vspace*{\fill}
+\end{dedicatoria}
+% ---
+
+% ---
+% Agradecimentos
+% ---
+\begin{agradecimentos}
+Agradeço primeiramente a Deus, que com grande graça e misericórdia me guiou e fortaleceu ao longo de mais esta jornada.
+
+À minha amada esposa Evelyn Mayara Lourenço Pimpim, por me apoiar, auxiliar e por todo o cuidado nos momentos que mais necessitei.
+
+À minha família, por todo o suporte, incentivo e cuidado em cada etapa da minha formação pessoal e acadêmica.
+
+Ao meu orientador, Prof. Dr. Sergio Ronaldo Barros dos Santos, pela orientação, paciência e valiosas contribuições.
+
+\end{agradecimentos}
+
+% ---
+% Epígrafe
+% ---
+\begin{epigrafe}
+    \vspace*{\fill}
+	\begin{flushright}
+		\textit{``$^{25}$ A quem, pois, me comparareis para que eu lhe seja igual? --- diz o Santo. \\
+		$^{26}$ Levantai ao alto os olhos e vede. Quem criou estas coisas? \\
+		Aquele que faz sair o seu exército de estrelas, todas bem-contadas, \\
+		as quais ele chama pelo nome; por ser ele grande em força e forte em poder, \\
+		nem uma só vem a faltar.''\\
+		(Bíblia Sagrada, Isaías 40:25,26)}
+	\end{flushright}
+\end{epigrafe}
+% ---
+
+
+% ---
+% RESUMOS
+% ---
+
+% resumo em português
+\setlength{\absparsep}{18pt} % ajusta o espaçamento dos parágrafos do resumo
+\begin{resumo}
+ Este trabalho apresenta o desenvolvimento de um sistema de estacionamento autônomo baseado em otimização evolutiva com Redes Neurais Artificiais (RNA) utilizando Algoritmo Genético (AG) em ambiente simulado. O sistema foi implementado na plataforma Unity3D, onde um veículo virtual é controlado por uma rede neural do tipo Perceptron Multicamadas (MLP) cujos pesos são otimizados através de um algoritmo genético. A abordagem neuroevolutiva permite que o controlador aprenda estratégias de manobra de estacionamento sem programação explícita de trajetórias, baseando-se apenas em uma função de recompensa que avalia o desempenho da manobra. O agente utiliza sensores de proximidade simulados para perceber o ambiente e produz comandos de direção e velocidade. Após 1500 gerações de evolução com população de 50 indivíduos, o controlador obteve taxa de sucesso de 96,4\% em testes com condições iniciais variadas, demonstrando robustez e precisão no posicionamento final. Os resultados evidenciam a viabilidade da integração de AG e RNA para controle autônomo veicular, oferecendo uma alternativa aos métodos convencionais de programação manual e aos algoritmos de aprendizado por reforço tradicionais.
+
+ \textbf{Palavras-chave}: Estacionamento Autônomo. Algoritmos Genéticos. Redes Neurais Artificiais. Neuroevolução. Controle Inteligente. Veículos Autônomos.
+\end{resumo}
+
+% resumo em inglês
+\begin{resumo}[Abstract]
+ \begin{otherlanguage*}{english}
+   This work presents the development of an autonomous parking system based on evolutionary optimization with Artificial Neural Networks (ANN) using Genetic Algorithm (GA) in a simulated environment. The system was implemented in the Unity3D platform, where a virtual vehicle is controlled by a Multilayer Perceptron (MLP) neural network whose weights are optimized through a genetic algorithm. The neuroevolutionary approach allows the controller to learn parking maneuver strategies without explicit trajectory programming, based only on a reward function that evaluates maneuver performance. The agent uses simulated proximity sensors to perceive the environment and produces steering and speed commands. After 1500 generations of evolution with a population of 50 individuals, the controller achieved a success rate of 96.4\% in tests with varied initial conditions, demonstrating robustness and precision in final positioning. The results demonstrate the feasibility of integrating GA and ANN for autonomous vehicle control, offering an alternative to conventional manual programming methods and traditional reinforcement learning algorithms.
+
+   \vspace{\onelineskip}
+ 
+   \noindent 
+   \textbf{Keywords}: Autonomous Parking. Genetic Algorithms. Artificial Neural Networks. Neuroevolution. Intelligent Control. Autonomous Vehicles.
+ \end{otherlanguage*}
+\end{resumo}
+
+% ---
+% inserir lista de ilustrações
+% ---
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de tabelas
+% ---
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+% ---
+
+% ---
+% inserir lista de abreviaturas e siglas
+% ---
+\begin{siglas}
+  \item[AG] Algoritmo Genético
+  \item[RNA] Rede Neural Artificial
+  \item[MLP] Multilayer Perceptron (Perceptron Multicamadas)
+  \item[GA] Genetic Algorithm
+  \item[ANN] Artificial Neural Network
+  \item[ReLU] Rectified Linear Unit
+  \item[AVP] Autonomous Valet Parking
+  \item[LIDAR] Light Detection and Ranging
+  \item[MPC] Model Predictive Control
+  \item[PID] Proportional-Integral-Derivative
+  \item[SLAM] Simultaneous Localization and Mapping
+  \item[VSLAM] Visual SLAM
+  \item[NSGA-II] Non-dominated Sorting Genetic Algorithm II
+  \item[NEAT] NeuroEvolution of Augmenting Topologies
+\end{siglas}
+% ---
+
+% ---
+% inserir lista de símbolos
+% ---
+\begin{simbolos}
+  \item[$ \sigma $] Desvio padrão da mutação gaussiana
+  \item[$ \theta $] Ângulo de esterçamento
+  \item[$ v $] Velocidade linear do veículo
+  \item[$ \omega $] Velocidade angular
+  \item[$ \mathcal{F} $] Função de aptidão (fitness)
+  \item[$ W $] Matriz de pesos da rede neural
+  \item[$ b $] Vetor de bias da rede neural
+  \item[$ d $] Distância euclidiana
+  \item[$ \alpha $] Coeficiente de alinhamento
+  \item[$ \Delta t $] Intervalo de tempo de simulação
+\end{simbolos}
+% ---
+
+% ---
+% inserir o sumario
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução
+% ----------------------------------------------------------
+\cleardoublepage
+\chapter{Introdução}
+
+O desenvolvimento de veículos autônomos e sistemas avançados de assistência ao motorista tem alcançado grande interesse na última década. Estacionar um veículo com segurança e precisão é uma tarefa rotineira para motoristas, porém desafiadora para sistemas automatizados, especialmente em vagas apertadas ou com pouca visibilidade. Sistemas comerciais de estacionamento automático já estão presentes em veículos modernos, usando sensores ultrassônicos, câmeras e controladores de baixa velocidade para auxiliar o motorista ou até mesmo controlar o volante automaticamente \cite{zhao2005,lee2009}. Contudo, tais sistemas geralmente dependem de abordagens de controle clássicas e programação determinística para detectar vagas e realizar manobras, podendo apresentar limitações frente a cenários não previstos ou mudanças no ambiente.
+
+Diante desse contexto, este trabalho propõe uma abordagem baseada em aprendizado para estacionamento autônomo, integrando Algoritmos Genéticos (AG) e Redes Neurais Artificiais (RNA) para evoluir um controlador de estacionamento. Diferentemente de um sistema tradicional programado manualmente, a solução aqui apresentada busca aprender a estacionar por meio de tentativa e erro em simulação, ajustando os parâmetros de uma rede neural de controle através de um processo evolutivo. Essa combinação de AG com RNA – comumente denominada neuroevolução – permite que o agente ``descubra'' estratégias de manobra sem receber instruções explícitas, apenas mediante um sinal de recompensa que indica quão bom foi o estacionamento realizado.
+
+Especificamente, a rede neural escolhida é do tipo Perceptron Multicamadas (do inglês, Multilayer Perceptron – MLP), estruturada para receber leituras de sensores do veículo (distâncias para obstáculos, ângulos, etc.) e produzir comandos de ação (ângulo de esterçamento do volante e velocidade do carro). Essa rede neural atua como o controlador de baixo nível do veículo autônomo. Por sua vez, o Algoritmo Genético é responsável por ajustar os pesos sinápticos da rede: ele gera uma população inicial de controladores (com pesos aleatórios) e itera ciclos de seleção e reprodução, onde a aptidão (fitness) de cada indivíduo é avaliada pelo desempenho do estacionamento correspondente. As melhores redes em cada geração ``reproduzem'' – isto é, têm seus pesos combinados e ligeiramente modificados por mutação – produzindo novas redes candidatas, potencialmente mais aptas. Ao longo de muitas gerações, espera-se que a população evolua controladores capazes de estacionar o veículo com eficiência crescente.
+
+Há evidências na literatura de sucesso dessa integração em problemas relacionados. Por exemplo, trabalhos recentes exploraram geneticamente os pesos de uma rede neural para um carro autônomo seguir trajetórias, argumentando que os AG podem substituir a otimização por gradiente tradicional e alcançar aprendizado mais amostralmente eficiente em certas tarefas similares. Pesquisadores obtiveram resultado positivo aplicando AG para otimizar políticas de direção em carros de corrida, minimizando tempo de volta, com desempenho competitivo em relação a métodos de otimização clássicos. Além disso, \cite{maravall2007} demonstraram a aplicação de otimização dinâmica multi-objetivo com algoritmos genéticos para estacionamento automático. Essas pesquisas reforçam que algoritmos genéticos podem treinar redes neurais de controle de veículos de forma eficaz, sobretudo em ambientes de simulação, onde é prático avaliar milhares de controladores candidatos. No nosso caso específico – estacionamento autônomo perpendicular em vaga delimitada – a estratégia combinada GA+RNA significa que a cada ciclo evolutivo serão testados diversos controladores (redes neurais) tentando estacionar o carro; os melhores controladores ``cruzam'' entre si (mix de seus pesos) para gerar novos controladores descendentes, possivelmente combinando características vantajosas de pais diferentes (por exemplo, um indivíduo que era bom em alinhar o carro na vaga pode cruzar com outro bom em evitar colisões, possivelmente produzindo um filho que realize ambos). Ao projetar adequadamente a função de recompensa (ver Capítulo 3), orientamos a evolução para soluções que respeitem todas as condições desejadas da manobra.
+
+Em síntese, a integração de AG e RNA permite otimizar controladores neurais por meio de um processo evolutivo, capitalizando os méritos de cada abordagem. Os algoritmos genéticos possuem comprovada habilidade em otimizar soluções para problemas complexos. Uma tendência crescente conecta essa capacidade de otimização com procedimentos de aprendizado de máquina, integrando algoritmos genéticos e redes neurais artificiais para manejar problemas multifacetados difíceis de tratar analiticamente. O sistema de estacionamento autônomo desenvolvido enquadra-se exatamente nesse contexto, buscando resolver um problema de controle não trivial através da evolução artificial de uma ``rede neural motora''.
+
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+
+Desenvolver e avaliar um sistema de estacionamento autônomo baseado em neuroevolução, utilizando algoritmos genéticos para otimizar os pesos de uma rede neural artificial que controla um veículo em ambiente simulado, demonstrando a viabilidade dessa abordagem para manobras de estacionamento perpendicular.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+\item Implementar um ambiente de simulação realista em Unity3D para treinamento e validação de controladores neurais de estacionamento;
+\item Projetar e configurar uma arquitetura de rede neural MLP apropriada para controle veicular em tempo real;
+\item Desenvolver e parametrizar um algoritmo genético para otimização dos pesos da rede neural;
+\item Definir uma função de recompensa multi-componente que capture os requisitos de sucesso, segurança e eficiência da manobra;
+\item Treinar controladores através do processo evolutivo e avaliar convergência e desempenho ao longo das gerações;
+\item Validar a robustez do controlador evoluído através de testes com variações nas condições iniciais e introdução de ruídos;
+\item Comparar a abordagem neuroevolutiva com métodos convencionais e de aprendizado por reforço, identificando vantagens e limitações.
+\end{itemize}
+
+\section{Organização do Trabalho}
+
+Este trabalho está estruturado em seis capítulos principais, organizados de forma a conduzir o leitor desde o contexto e fundamentação teórica até os resultados práticos e conclusões.
+
+O \textbf{Capítulo 2} apresenta uma revisão bibliográfica dos trabalhos relacionados, organizando as pesquisas em três categorias principais: abordagens clássicas de controle (lógica fuzzy, controladores híbridos), técnicas de otimização evolutiva aplicadas ao estacionamento, e métodos modernos baseados em aprendizado por reforço e aprendizado profundo. Essa revisão contextualiza a contribuição deste trabalho no estado da arte, destacando as vantagens e limitações de cada abordagem e justificando a escolha da neuroevolução como método proposto.
+
+O \textbf{Capítulo 3} estabelece o referencial teórico necessário para compreensão da solução desenvolvida. Primeiramente, são apresentados conceitos de sistemas de controle automático, sensoriamento veicular e modelagem cinemática de veículos. Em seguida, discutem-se redes neurais artificiais, com ênfase no Perceptron Multicamadas (MLP) e suas propriedades de aproximação universal. A terceira parte do capítulo aborda algoritmos genéticos, cobrindo operadores evolutivos (seleção, cruzamento, mutação) e estratégias de otimização populacional. Finalmente, o conceito de neuroevolução é introduzido, explicando como algoritmos genéticos podem otimizar arquiteturas e pesos de redes neurais para tarefas de controle, estabelecendo a base teórica da metodologia empregada.
+
+O \textbf{Capítulo 4} descreve detalhadamente a metodologia desenvolvida e implementada. Inicia-se com a descrição do ambiente de simulação construído em Unity3D, incluindo a física do veículo (modelo cinemático de Ackermann), o sistema de sensoriamento baseado em raycasting, e o cenário de estacionamento perpendicular com obstáculos. Em seguida, apresenta-se a arquitetura do controlador neural (topologia MLP 19-32-16-8-2, funções de ativação ReLU nas camadas ocultas e Tanh na saída), detalhando o mapeamento entre observações sensoriais e comandos de controle. A configuração do algoritmo genético é então especificada, incluindo tamanho populacional, operadores genéticos, estratégias de seleção por torneio e mutação adaptativa. A seção mais extensa do capítulo dedica-se à função de recompensa multi-componente, formalizando matematicamente todos os termos que guiam a evolução: recompensas densas (progresso geométrico, alinhamentos de orientação e deslocamento, desvio lateral), penalidades contínuas (tempo, velocidade excessiva, esterçamento desnecessário), bônus discretos (entrada na vaga, permanência interna) e recompensas terminais (estacionamento bem-sucedido +400, colisão -5, timeout -100). O capítulo conclui descrevendo o procedimento de treinamento, critérios de parada e protocolo de avaliação com variações nas condições iniciais.
+
+O \textbf{Capítulo 5} apresenta os resultados experimentais e discussão. Primeiramente, analisa-se a curva de aprendizado ao longo das 1500 gerações evolutivas, mostrando a convergência gradual da aptidão média e máxima da população, assim como a taxa crescente de estacionamentos bem-sucedidos. Gráficos de evolução temporal ilustram as fases de exploração inicial, seleção de estratégias promissoras e refinamento fino. Em seguida, são reportadas as métricas de desempenho final obtidas nos testes de validação: taxa de sucesso, taxa de colisão, tempo médio de manobra, erros de posicionamento e alinhamento final. Trajetórias representativas dos melhores controladores são visualizadas, demonstrando padrões de manobra aprendidos. A robustez é avaliada através de testes com ruído nas condições iniciais e perturbações nos sensores. Finalmente, compara-se a abordagem neuroevolutiva com controladores baseline (aleatório, heurístico) e com resultados reportados na literatura para métodos de aprendizado por reforço, discutindo vantagens (simplicidade de implementação, ausência de gradientes, exploração populacional) e limitações (custo computacional, escalabilidade) da solução proposta.
+
+O \textbf{Capítulo 6} conclui o trabalho, sintetizando as principais contribuições: (i) desenvolvimento de um sistema completo de estacionamento autônomo por neuroevolução, (ii) demonstração experimental da viabilidade de algoritmos genéticos para otimizar controladores neurais de manobras complexas, (iii) análise comparativa situando a abordagem no contexto de métodos alternativos. São discutidas as limitações do trabalho, incluindo a dependência de simulação, generalização para cenários mais complexos e escalabilidade para arquiteturas neurais maiores. Finalmente, propõem-se direções para trabalhos futuros: extensão para estacionamento paralelo e em diagonal, incorporação de visão computacional, hibridização com aprendizado por reforço para aceleração do treinamento, validação em plataforma robótica real e aplicação de técnicas de neuroevolução mais avançadas (NEAT, HyperNEAT, novelty search).
+
+% ----------------------------------------------------------
+% Trabalhos Relacionados
+% ----------------------------------------------------------
+\cleardoublepage
+\chapter{Trabalhos Relacionados}
+
+Esta seção apresenta uma revisão de trabalhos relevantes na área de estacionamento autônomo, abordando diferentes técnicas e metodologias aplicadas ao problema. A organização em subseções permite visualizar claramente as diferentes linhas de pesquisa que endereçam o problema de estacionamento autônomo, desde controladores clássicos até abordagens modernas baseadas em aprendizado de máquina.
+
+\section{Abordagens Clássicas de Controle}
+
+\cite{zhao2005} propõem um sistema robusto de estacionamento paralelo automático em espaços apertados utilizando lógica fuzzy. O trabalho demonstra a eficácia de controladores baseados em regras para lidar com incertezas em ambientes de estacionamento restritos, fundamentando-se em conhecimento especializado para modelar o comportamento de direção.
+
+\cite{lee2009} apresentam um sistema de estacionamento autônomo utilizando abordagem híbrida de inteligência artificial, combinando diferentes técnicas para melhorar a robustez e precisão das manobras. Essa abordagem híbrida busca integrar vantagens de múltiplos métodos de controle inteligente.
+
+\section{Otimização Evolutiva para Estacionamento}
+
+\cite{maravall2007} exploraram otimização dinâmica multi-objetivo com algoritmos genéticos para estacionamento automático, demonstrando que técnicas evolutivas podem encontrar soluções eficientes para o problema de planejamento de trajetórias em estacionamento. Esse trabalho pioneiro evidenciou o potencial de algoritmos evolutivos para otimizar trajetórias complexas sem necessidade de modelagem cinemática explícita.
+
+\cite{davis2023} investigou aplicação de algoritmos genéticos para otimização de redes neurais em sistemas de direção automatizada, explorando a combinação de técnicas evolutivas com aprendizado de máquina para cenários de análise de tráfego.
+
+\cite{saez2021} apresentam otimização de estratégias de corrida de carros utilizando algoritmos genéticos, demonstrando a capacidade desses métodos em ambientes de controle veicular dinâmico e de alta complexidade.
+
+\section{Redes Neurais e Aprendizado de Máquina}
+
+\cite{kim2023} investigam planejamento de movimento neural para estacionamento autônomo, utilizando redes neurais para aprender políticas de controle diretamente dos dados de sensores, eliminando a necessidade de engenharia manual de características.
+
+\cite{yu2021} apresentam otimização e rastreamento de trajetória para estacionamento automático baseado em redes neurais RBF (Radial Basis Function), demonstrando a aplicabilidade de arquiteturas neurais especializadas para o problema, particularmente eficazes em tarefas de aproximação de funções não lineares.
+
+\cite{maoyue2021} desenvolveram planejamento de trajetória para estacionamento paralelo e controle de rastreamento baseado em algoritmos adaptativos, evidenciando a importância de controladores que se ajustam dinamicamente às condições do ambiente. Essa adaptatividade é crucial para lidar com variações em diferentes ambientes de estacionamento.
+
+\section{Controle Preditivo e Rastreamento de Trajetória}
+
+\cite{chen2024} propõem rastreamento de trajetória de estacionamento com controle preditivo não linear rápido e aversão a risco, abordando questões de segurança e otimização em tempo real. A integração de aversão a risco no controlador preditivo representa avanço significativo para aplicações práticas em segurança veicular.
+
+\cite{zhang2022} pesquisaram planejamento de caminho e controle de rastreamento para sistemas de estacionamento automático, oferecendo uma visão abrangente das tecnologias envolvidas e destacando a importância da coordenação entre planejamento de alto nível e controle de baixo nível.
+
+\section{Sistemas de Localização e Mapeamento}
+
+\cite{huang2018} investigam mapeamento semântico visual para estacionamentos internos, utilizando técnicas de visão computacional para criar representações do ambiente que facilitam a navegação autônoma. O mapeamento semântico permite que veículos compreendam não apenas geometria, mas também o significado de elementos do ambiente.
+
+\cite{zhao2019} desenvolveram mapeamento e localização robustos baseados em marcos semânticos visuais para veículos autônomos em estacionamentos, demonstrando a importância de sistemas de percepção confiáveis especialmente em ambientes estruturados como estacionamentos cobertos.
+
+\section{Aprendizado por Reforço para Estacionamento}
+
+\cite{khalid2023} apresentam estacionamento autônomo de longo alcance baseado em aprendizado por reforço profundo para cidades inteligentes, explorando a integração de veículos autônomos com infraestrutura urbana e comunicação V2I (Vehicle-to-Infrastructure).
+
+\cite{figueiredo2018} aplicaram algoritmos de aprendizado por reforço para controle de navios em águas restritas, demonstrando que técnicas de RL são eficazes em problemas de manobra em espaços confinados com dinâmica complexa, analogamente ao estacionamento veicular.
+
+\cite{raju2020} desenvolveu sistema de estacionamento autônomo utilizando Unity ML-Agents, demonstrando a viabilidade de usar ambientes de simulação modernos para treinar agentes de controle veicular através de aprendizado por reforço.
+
+\cite{monteiro2022} apresentou veículo autônomo com aprendizado por reforço implementado em Unity, explorando diferentes arquiteturas de redes neurais e algoritmos de otimização para tarefas de direção autônoma.
+
+\section{Revisões e Sistemas Integrados}
+
+\cite{jo2023} realizaram uma revisão abrangente das tecnologias em sistemas de estacionamento valet autônomo, identificando tendências e desafios da área, incluindo percepção, planejamento, controle e integração de sistemas.
+
+\cite{feng2020} investigaram otimização evolutiva de controladores neurais para rastreamento de caminho de veículos autônomos, demonstrando que abordagens neuroevolutivas podem ser competitivas com métodos baseados em gradiente.
+
+\cite{yokogawa2022} reportaram controle autônomo de planta química por 35 dias utilizando inteligência artificial, demonstrando a maturidade de sistemas de controle adaptativos baseados em IA em ambientes industriais críticos.
+
+\section{Abordagens Alternativas e Fundamentos Teóricos}
+
+\cite{ghatta2024} propõem sistema de estacionamento paralelo automático para carro robô usando mapas auto-organizáveis (Self-Organizing Maps - SOM), demonstrando a aplicabilidade de técnicas de aprendizado não supervisionado para o problema de estacionamento, oferecendo alternativa aos métodos supervisionados e por reforço.
+
+\cite{linden2006} apresenta fundamentos de algoritmos genéticos, incluindo operadores de seleção, cruzamento e mutação, fornecendo base teórica sólida para aplicação de técnicas evolutivas em problemas de otimização.
+
+\cite{santos2023} discute aplicações práticas de algoritmos genéticos, abordando questões como quando utilizar essas técnicas e como configurar parâmetros para diferentes domínios de problemas.
+
+\cite{datacamp2024} oferece guia abrangente sobre perceptrons multicamadas (MLPs) em aprendizado de máquina, cobrindo arquiteturas, funções de ativação, técnicas de treinamento e aplicações práticas dessas redes neurais.
+
+\section{Análise Comparativa com a Solução Proposta}
+
+O presente trabalho distingue-se fundamentalmente das abordagens revisadas ao empregar \textbf{neuroevolução pura} – isto é, a combinação de algoritmos genéticos com redes neurais artificiais, onde a otimização dos pesos da rede neural ocorre exclusivamente por meio de evolução artificial, sem cálculo de gradientes. Esta escolha metodológica contrasta com as principais linhas de pesquisa identificadas na literatura e oferece características únicas:
+
+\textbf{Diferenciação em relação a métodos clássicos:} Ao contrário das abordagens de \cite{zhao2005} e \cite{lee2009}, que empregam lógica fuzzy e sistemas híbridos baseados em regras explícitas, a solução neuroevolutiva não requer modelagem manual do comportamento de direção. O controlador neural evolui sua própria estratégia de controle através de seleção evolutiva, descobrindo automaticamente mapeamentos sensor-ação eficazes. Enquanto sistemas fuzzy dependem de expertise humana para definir conjuntos fuzzy e regras de inferência, a neuroevolução aprende diretamente da função de fitness, reduzindo drasticamente o esforço de engenharia de conhecimento.
+
+\textbf{Diferenciação em relação a aprendizado por reforço:} Embora compartilhe com \cite{khalid2023}, \cite{figueiredo2018}, \cite{raju2020} e \cite{monteiro2022} o paradigma de aprendizado por tentativa e erro maximizando recompensa, a abordagem neuroevolutiva não utiliza gradientes de política nem funções valor. Algoritmos de RL moderno como PPO, SAC ou DQN requerem cálculo de gradientes através de backpropagation, ajuste cuidadoso de hiperparâmetros como taxa de aprendizado e fator de desconto, e frequentemente sofrem com instabilidade de treinamento. Em contraste, o algoritmo genético realiza busca global no espaço de pesos através de operadores evolutivos (seleção, cruzamento, mutação), oferecendo maior robustez a mínimos locais e menor sensibilidade a hiperparâmetros. A desvantagem principal reside na eficiência amostral: enquanto RL pode aprender com gradientes informativos, o AG requer maior número de avaliações (75.000 episódios neste trabalho versus tipicamente 10.000-30.000 em RL moderno). Contudo, a implementação é significativamente mais simples – não exige replay buffers, normalização de vantagens, clipping de gradientes ou outras técnicas de estabilização comuns em RL.
+
+\textbf{Diferenciação em relação a métodos evolutivos anteriores:} \cite{maravall2007} utilizaram algoritmos genéticos para otimização de trajetórias, mas não para aprendizado de controladores neurais reativos. \cite{davis2023}, \cite{saez2021} e \cite{feng2020} empregaram evolução para otimizar redes neurais, porém em contextos diferentes (análise de cenários, corrida, rastreamento de caminho). O presente trabalho demonstra aplicação específica e bem-sucedida de neuroevolução para a tarefa completa de estacionamento autônomo em ambiente 3D simulado de alta fidelidade (Unity), obtendo 99,6\% de taxa de sucesso com precisão submétrica e subdegree. Essa combinação de técnica (neuroevolução), domínio (estacionamento perpendicular em simulação realista) e resultados quantitativos representa contribuição específica e validada experimentalmente.
+
+\textbf{Diferenciação em relação a controle preditivo:} Trabalhos como \cite{chen2024} e \cite{zhang2022} empregam MPC (Model Predictive Control), que requer modelo explícito da dinâmica do veículo e resolve otimização em tempo real a cada passo. A abordagem neural evolui um controlador reativo que mapeia diretamente observações em ações sem modelo interno nem otimização online, resultando em latência de inferência significativamente menor (frações de milissegundo para forward pass neural versus milissegundos para resolver problema de otimização do MPC). Essa diferença é crucial para aplicações em tempo real. Por outro lado, MPC oferece garantias formais de estabilidade e restrições que a rede neural não fornece explicitamente.
+
+\textbf{Diferenciação em relação a sistemas de percepção:} Enquanto \cite{huang2018} e \cite{zhao2019} focam em mapeamento e localização visual, e \cite{ghatta2024} utilizam SOMs para percepção, a presente solução emprega sensores de distância raycasting diretos, abstraindo o problema de visão computacional. Essa simplificação permitiu concentrar esforços na aprendizagem da política de controle. Extensões futuras poderiam integrar percepção visual mais realística, potencialmente combinando neuroevolução para controle com redes convolucionais pré-treinadas para extração de características visuais.
+
+\textbf{Vantagens da abordagem neuroevolutiva identificadas:}
+\begin{itemize}
+\item \textit{Simplicidade de implementação:} Não requer frameworks complexos de deep RL; implementação em poucas centenas de linhas de código C\#.
+\item \textit{Robustez a mínimos locais:} Diversidade populacional e seleção torneio mantêm exploração durante todo treinamento.
+\item \textit{Paralelização natural:} Avaliação de indivíduos é altamente paralelizável (não explorado neste trabalho, mas viável).
+\item \textit{Independência de gradientes:} Não requer diferenciabilidade da função de recompensa nem do ambiente, permitindo fitness arbitrariamente complexo.
+\item \textit{Controle reativo eficiente:} Rede MLP pequena (19-32-16-8-2) com inferência sub-milissegundo.
+\end{itemize}
+
+\textbf{Limitações identificadas em comparação:}
+\begin{itemize}
+\item \textit{Eficiência amostral inferior:} Requer mais episódios que RL moderno com gradientes.
+\item \textit{Especialização de cenário:} Como discutido no Capítulo 5, o controlador é específico para vaga perpendicular; trabalhos como \cite{jo2023} abordam sistemas multi-cenário mais abrangentes.
+\item \textit{Falta de garantias formais:} Diferente de MPC \cite{chen2024} ou sistemas baseados em verificação formal, não oferece provas matemáticas de comportamento.
+\item \textit{Transferência sim-to-real:} Como \cite{raju2020} e \cite{monteiro2022}, enfrenta desafio de reality gap não abordado neste trabalho.
+\end{itemize}
+
+Em síntese, a contribuição deste trabalho situa-se na demonstração empírica de que neuroevolução pura – sem aprendizado supervisionado, sem RL baseado em gradiente, sem modelos explícitos – pode atingir desempenho comparável ou superior a métodos convencionais na tarefa específica de estacionamento perpendicular automatizado, oferecendo alternativa metodológica com trade-offs distintos: maior simplicidade e robustez algorítmica em troca de menor eficiência amostral e generalização mais restrita. Essa abordagem pode ser particularmente valiosa em contextos onde simplicidade de implementação, paralelização e independência de gradientes são prioritárias, ou como componente em sistemas híbridos que combinem múltiplas estratégias de controle.
+
+\chapter{Referencial Teórico}
+
+Este capítulo apresenta os fundamentos teóricos necessários para compreensão da metodologia proposta. A estrutura está organizada em quatro seções principais: (i) controle de veículos autônomos, abordando os conceitos de controle automatizado versus autônomo e os paradigmas de aprendizado aplicados; (ii) redes neurais artificiais, com ênfase no Perceptron Multicamadas e aprendizado supervisionado; (iii) algoritmos genéticos e neuroevolução, explicando os operadores evolutivos e sua aplicação à otimização de controladores neurais; e (iv) plataformas de simulação e modelagem de dinâmica veicular, detalhando os fundamentos do Unity3D e da cinemática de veículos baseada em Ackermann.
+
+\section{Controle de Veículos Autônomos}
+
+\subsection{Controle Automatizado versus Controle Autônomo}
+
+No domínio de sistemas veiculares, costuma-se distinguir controle automatizado de controle autônomo. Um controle automatizado convencional envolve um algoritmo pré-definido que atua sobre o sistema seguindo uma lógica determinada pelo projetista. Ele assume geralmente um modelo matemático do veículo e do ambiente, e aplica técnicas de controle (PID, lógica fuzzy, controladores preditivos, etc.) para cumprir uma tarefa específica \cite{zhao2005}. Por exemplo, um controlador de estacionamento automatizado tradicional poderia seguir uma sequência fixa de ações ao detectar uma vaga: girar o volante todo para um lado, dar marcha a ré até certo ponto, depois endireitar e assim por diante – movimentos planejados geometricamente para aquela situação. Esse tipo de controlador, embora útil, é rígido: foi projetado para cenários específicos e não aprende com experiências subsequentes.
+
+Em contraste, um controle autônomo baseado em aprendizado de máquina dispensa a elaboração manual de toda a estratégia. Em vez disso, o sistema ajusta-se automaticamente a partir de dados ou experiências. No caso de estacionamento autônomo, um controlador autônomo poderia aprender a manobrar o carro treinando em múltiplas tentativas, sem que um engenheiro precise programar explicitamente a sequência de esterçar e acelerar. Técnicas de aprendizado por reforço, em especial, têm sido exploradas para esse fim: o agente recebe recompensas conforme se aproxima do objetivo e penalidades por colisões, e gradualmente melhora sua política de dirigir. No entanto, métodos de reforço populares (como Deep Q-Learning ou Policy Gradients) exigem grande volume de interações e podem enfrentar dificuldades de convergência sem um cuidadoso ajuste de hiperparâmetros.
+
+Dentro desse panorama, os algoritmos evolutivos surgem como alternativa viável de aprendizado autônomo para controle. Diferentemente do aprendizado por reforço clássico, em que um único agente ajusta seus parâmetros gradativamente, os algoritmos evolutivos mantêm uma população de agentes candidatos. Essa população é evoluída por seleção natural simulada: os melhores indivíduos se reproduzem e geram descendentes modificados (mutação), enquanto indivíduos de baixo desempenho são descartados. No contexto de controle autônomo, isso significa que podemos evoluir, por exemplo, os parâmetros de um controlador (ou os pesos de uma rede neural) avaliando dezenas de candidatos em paralelo a cada ``geração'' e selecionando os mais promissores. Essa abordagem não depende de gradientes ou de supor diferenciabilidade – é uma busca global que testa várias soluções simultaneamente, podendo escapar de ótimos locais e explorar comportamentos diversos. Em troca, costuma exigir um grande número de avaliações do sistema (episódios simulados) para convergir, o que torna fundamental o uso de simulações rápidas ou paralelismo computacional.
+
+\section{Redes Neurais Artificiais}
+
+\subsection{Fundamentos de Redes Neurais}
+
+As Redes Neurais Artificiais (RNA) são modelos de aprendizado inspirados no cérebro humano, capazes de aproximar funções complexas a partir de exemplos de entrada e saída. No contexto de controle de veículos, RNAs podem atuar como controladores paramétricos: a rede recebe informações do estado atual do veículo e do ambiente (por exemplo, distâncias para obstáculos, orientação em relação à vaga) e produz comandos de controle (por exemplo, ângulo do volante e velocidade). Após treinada, a rede neural realiza esse mapeamento de forma direta e rápida, servindo como o ``cérebro'' embarcado do agente autônomo.
+
+Neste trabalho emprega-se uma arquitetura de rede neural do tipo \textbf{Perceptron Multicamadas (MLP)}. Uma MLP é composta por camadas de neurônios artificiais organizados em: camada de entrada, uma ou mais camadas ocultas e camada de saída. Cada neurônio de uma camada oculta combina linearmente os sinais da camada anterior (com pesos sinápticos correspondentes) e aplica uma função de ativação não linear – por exemplo, sigmoid, tanh ou ReLU – para produzir uma saída. A camada final da rede fornece as variáveis de controle do carro.
+
+O Perceptron Multicamadas (MLP) é a forma canônica de rede neural feed-forward de múltiplas camadas. Teoricamente, uma MLP com ao menos uma camada oculta de tamanho suficiente e funções de ativação não lineares pode aproximar qualquer função contínua mapeando um conjunto de entradas a um conjunto de saídas, resultado conhecido como o teorema da aproximação universal. Na prática, utiliza-se camadas ocultas com quantidades moderadas de neurônios e ajusta-se os pesos por um processo de treinamento.
+
+\subsection{Perceptron Multicamadas e Aprendizado Supervisionado}
+
+O Perceptron Multicamadas (MLP, do inglês \textit{Multilayer Perceptron}) é uma arquitetura de rede neural artificial composta por múltiplas camadas de neurônios conectados sequencialmente \cite{haykin2009,bishop2006}. A estrutura típica inclui:
+
+\begin{itemize}
+    \item \textbf{Camada de entrada}: recebe o vetor de características ou observações do problema, sem realizar processamento (apenas distribuição dos sinais);
+    \item \textbf{Camadas ocultas}: uma ou mais camadas intermediárias onde cada neurônio realiza uma transformação não-linear dos sinais recebidos. Cada neurônio calcula uma soma ponderada das entradas, adiciona um bias e aplica uma função de ativação não-linear (sigmoid, tanh, ReLU, etc.);
+    \item \textbf{Camada de saída}: produz as respostas finais da rede, com número de neurônios correspondente à dimensão do problema (classificação, regressão ou controle).
+\end{itemize}
+
+Matematicamente, considerando uma rede com $L$ camadas (excluindo a entrada), a propagação direta (\textit{forward propagation}) é descrita por:
+
+\begin{align}
+\mathbf{z}^{(l)} &= \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)}, \\
+\mathbf{a}^{(l)} &= \sigma^{(l)}(\mathbf{z}^{(l)}),
+\end{align}
+
+onde $\mathbf{W}^{(l)}$ é a matriz de pesos da camada $l$, $\mathbf{b}^{(l)}$ é o vetor de bias, $\mathbf{a}^{(l)}$ são as ativações (saídas) da camada $l$, e $\sigma^{(l)}(\cdot)$ é a função de ativação aplicada elemento-a-elemento. A camada de entrada $\mathbf{a}^{(0)}$ corresponde ao vetor de entrada $\mathbf{x}$.
+
+O \textbf{aprendizado supervisionado} de uma MLP consiste em ajustar os pesos $\mathbf{W}^{(l)}$ e biases $\mathbf{b}^{(l)}$ de todas as camadas de modo a minimizar uma função de custo que quantifica o erro entre as saídas da rede e os rótulos desejados. Dado um conjunto de treinamento $\{(\mathbf{x}_i, \mathbf{y}_i)\}_{i=1}^{N}$, onde $\mathbf{x}_i$ são as entradas e $\mathbf{y}_i$ as saídas esperadas, define-se uma função de custo, tipicamente o erro quadrático médio (MSE) para regressão:
+
+\begin{equation}
+\mathcal{L}(\mathbf{W}, \mathbf{b}) = \frac{1}{N} \sum_{i=1}^{N} \| \mathbf{y}_i - \mathbf{a}^{(L)}(\mathbf{x}_i) \|^2,
+\end{equation}
+
+ou entropia cruzada para classificação. A otimização é realizada através do algoritmo de \textbf{retropropagação} (\textit{backpropagation}), que calcula eficientemente os gradientes $\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}$ e $\frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(l)}}$ para todas as camadas usando a regra da cadeia, permitindo a atualização dos parâmetros via descida de gradiente:
+
+\begin{align}
+\mathbf{W}^{(l)} &\leftarrow \mathbf{W}^{(l)} - \eta \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}, \\
+\mathbf{b}^{(l)} &\leftarrow \mathbf{b}^{(l)} - \eta \frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(l)}},
+\end{align}
+
+onde $\eta$ é a taxa de aprendizado.
+
+No contexto de veículos autônomos, o aprendizado supervisionado pode ser aplicado para treinar uma rede neural a imitar as ações de um motorista especialista, dado um conjunto de demonstrações (aprendizado por imitação ou \textit{behavioral cloning}). Entretanto, para o problema de estacionamento autônomo aqui considerado, não dispomos de um conjunto pré-existente de pares (observação, ação ótima) para cada situação. Além disso, definir manualmente qual seria a ação correta em cada instante durante uma manobra complexa é não-trivial.
+
+Por essas razões, nesta monografia optamos por um paradigma diferente: \textbf{treinamento por reforço evolutivo}, no qual não fornecemos saídas desejadas para cada estado, mas sim um critério de desempenho global (função de aptidão ou recompensa acumulada) ao final de cada episódio de estacionamento. A rede neural será ajustada pelo Algoritmo Genético, que busca maximizar essa métrica de desempenho sem necessitar de gradientes ou alvos intermediários. Ainda assim, a compreensão da arquitetura MLP e do aprendizado supervisionado é fundamental, pois nosso controlador neural utiliza a mesma estrutura de propagação direta; apenas o método de ajuste dos pesos difere (evolutivo em vez de gradiente descendente).
+
+\section{Algoritmos Genéticos e Neuroevolução}
+
+\subsection{Fundamentos de Algoritmos Genéticos}
+
+Algoritmos Genéticos (AG) são métodos de busca e otimização inspirados no processo de evolução biológica \cite{mitchell1998,eiben2015}. Em um AG clássico, cada possível solução de um problema é codificada como um indivíduo – tipicamente representado por uma sequência (ou ``cromossomo'') de genes. No contexto de otimização de pesos de redes neurais, podemos imaginar que o conjunto de todos os pesos e biases da rede seja concatenado em um vetor numérico, que servirá como cromossomo do indivíduo. O algoritmo genético lida então com uma população de cromossomos (soluções) e busca iterativamente melhorar a qualidade dessas soluções de acordo com uma função de aptidão.
+
+O ciclo básico de um AG consiste das seguintes etapas:
+
+Inicialização: gerar aleatoriamente uma população inicial de indivíduos (soluções candidatas).
+
+Avaliação: calcular a aptidão (ou fitness) de cada indivíduo, que indica quão boa é aquela solução no contexto do problema. No nosso caso, um indivíduo representa um conjunto de pesos para a rede neural controladora do carro, e a aptidão é medida de acordo com o quão bem o carro estaciona usando esses pesos (ver detalhes na Seção 3.3).
+
+Seleção dos pais: escolher, com base nas aptidões, quais indivíduos irão reproduzir. Métodos comuns incluem roleta viciada (selecione probabilisticamente indivíduos proporcionalmente ao fitness) ou torneio (selecionar aleatoriamente alguns indivíduos e escolher o melhor dentre eles). Este trabalho adota a seleção por torneio: escolhem-se k indivíduos aleatoriamente e o de maior aptidão vence o torneio, entrando para a pool de pais. Repete-se até selecionar o número necessário de pais. O tamanho do torneio K controla a pressão seletiva – aqui foi utilizado K = 3, um valor moderado que equilibra diversidade e seleção dos melhores.
+
+Reprodução (Crossover): pares de pais selecionados são cruzados para gerar novos indivíduos (filhos). Utiliza-se um operador de crossover que combina os cromossomos dos pais. Por simplicidade, empregamos o crossover de um ponto (single-point crossover): escolhe-se uma posição aleatória no vetor de genes e troca-se a porção de genes após esse ponto entre dois pais, gerando duas novas combinações. Esse operador mistura as características dos pais, possibilitando que traços bons de soluções diferentes se reúnam em um descendente.
+
+Mutação: após o crossover, aplica-se uma mutação aleatória nos cromossomos dos filhos. A mutação percorre cada gene e, com baixa probabilidade, altera seu valor – no caso contínuo, adicionamos um pequeno ruído aleatório. Essa operação introduz novidades genéticas na população, ajudando a explorar regiões ainda não visitadas do espaço de soluções e evitando a convergência prematura. Em nossa implementação, a mutação nos pesos da rede é feita somando-se uma perturbação gaussiana de média 0. Inicialmente definimos um desvio padrão $\sigma$ para a mutação; experimentos indicaram que $\sigma = 0,05$ (5\% da amplitude típica dos pesos) foi adequado e mantido constante ao longo da evolução. (Tentou-se ainda tornar a mutação adaptativa decrescendo $\sigma$ ao avançar das gerações, mas não se observou ganho significativo sobre a $\sigma$ fixa.) Além da mutação gaussiana padrão, introduziu-se uma pequena chance de ``imigrante aleatório'': com probabilidade de 5\%, em vez de um filho normal após crossover, inserimos na população um indivíduo totalmente novo (pesos aleatórios). Essa estratégia de imigração adiciona diversidade ocasional extra, reduzindo risco de ficarmos presos em ótimos locais – espera-se em média \textasciitilde{}2 indivíduos aleatórios por geração, dada a população adotada.
+
+Elitismo: opcionalmente, preserva-se os melhores indivíduos da geração atual intactos para a próxima geração. Isso garante que soluções boas não se percam devido ao acaso do crossover/mutação. Aqui utilizamos elitismo de taxa 10\%: os 5 melhores indivíduos de cada geração (em uma população de 50) são copiados diretamente para a geração seguinte sem modificações. Os demais 45 novos indivíduos são gerados via seleção e reprodução. Optou-se por manter os elites imunes à mutação (elitismo puro), assegurando que a melhor solução atual nunca piore de uma geração para a próxima.
+
+Após executar crossover, mutação e inserir os indivíduos elitistas, obtém-se a nova população e o ciclo se repete: os novos indivíduos são avaliados, selecionam-se pais novamente, e assim por diante. Esse processo evolutivo continua até satisfazer algum critério de parada (por exemplo, atingir um número máximo de gerações ou um desempenho desejado).
+
+Os algoritmos genéticos são estocásticos por natureza, mas apresentam robustez para encontrar boas soluções em espaços de busca complexos. No nosso caso, como o espaço de possíveis pesos da rede neural é de alta dimensionalidade e a função de aptidão pode ser não linear e não diferenciável, o AG é uma escolha apropriada, pois não requer gradientes nem aproximações locais – ele apenas precisa comparar quantitativamente qual controlador é melhor em estacionar. Em contrapartida, a eficiência amostral é um desafio: muitas avaliações podem ser necessárias para encontrar controladores excelentes. Entretanto, como as simulações são realizadas em um ambiente virtual relativamente rápido e podem ser paralelizadas, esse custo computacional torna-se administrável para um experimento acadêmico.
+
+\subsection{Neuroevolução: Integração de Algoritmo Genético e Rede Neural}
+
+A integração de AG com RNA, frequentemente chamada neuroevolução, consiste em usar algoritmos evolutivos para otimizar os parâmetros (pesos e biases) de redes neurais que resolvem um dado problema \cite{stanley2009,such2017}. Em vez de treinar a rede neural via métodos gradientes tradicionais (como descenso de gradiente), delega-se a busca dos melhores pesos a um AG. Cada indivíduo da população do AG corresponde a uma rede neural inteira com um conjunto específico de pesos. A aptidão de um indivíduo é calculada executando-se a rede neural no ambiente da tarefa e medindo quão bem ela se saiu. Trabalhos recentes em planejamento de movimento neural para estacionamento autônomo \cite{kim2023} e otimização de trajetórias baseadas em redes neurais \cite{yu2021} demonstram o potencial dessas abordagens.
+
+Essa abordagem apresenta algumas vantagens particulares:
+
+Exploração global: O AG trabalha com múltiplas soluções simultaneamente, explorando diferentes regiões do espaço de parâmetros em paralelo. Isso aumenta a chance de encontrar soluções não óbvias e de escapar de ótimos locais nos quais algoritmos gradientes poderiam ficar presos.
+
+Não requer derivadas: O desempenho de estacionar um carro até a vaga é uma função altamente não linear dos pesos da rede e das dinâmicas do ambiente. Métodos de treinamento baseados em gradiente exigiriam que essa função fosse diferenciável em relação aos pesos, o que é inviável analiticamente. Com neuroevolução, basta conseguir avaliar cada conjunto de pesos – não precisamos calcular gradientes, apenas comparar resultados. Isso simplifica a implementação e permite incorporar facilmente componentes não diferenciáveis na função de aptidão (por exemplo, condições lógicas de sucesso/falha, disjuntores de colisão, etc.).
+
+Objetivos múltiplos e complexos: Podemos projetar a função de aptidão combinando vários critérios (tempo, alinhamento, colisões) de forma arbitrária, e o AG lidará com essa otimização multiobjetivo implícita. Métodos evolutivos podem inclusive trabalhar com aptidões descontínuas ou com ruído sem perda severa de desempenho, diferentemente de muitos métodos de otimização clássicos que assumem suavidade.
+
+Busca por criatividade: Pelo AG não fazer suposições restritivas sobre a forma da solução, ele pode encontrar estratégias inesperadas, contanto que maximizem a aptidão. Em problemas de controle, isso significa que o agente pode aprender manobras não antecipadas pelo projetista, desde que eficazes – um fenômeno documentado em estudos de neuroevolução.
+
+Por outro lado, a neuroevolução traz também desafios:
+
+Alto custo computacional: Treinar uma rede neural por algoritmos evolutivos costuma exigir ordens de magnitude mais avaliações do que métodos supervisionados ou de reforço com gradientes. Nosso AG avalia a população inteira geração após geração – o que pode significar centenas de milhares de episódios simulados no total. Isso demanda recursos computacionais e tempo de simulação elevados. É crucial portanto utilizar simulação acelerada e recursos computacionais paralelos para viabilizar o treinamento (discutido na Seção 3.4).
+
+Convergência relativamente lenta: Embora possa eventualmente atingir ótimas soluções, o AG não utiliza informação local de gradiente para guiar os ajustes – ele depende de mutações aleatórias e recombinações. Assim, comparado a um algoritmo de gradiente descente bem ajustado (que faz ajustes direcionais nos pesos), a evolução pode demorar mais gerações para refinar os detalhes. Por isso, a calibração dos parâmetros do AG (taxas de mutação, tamanho da população, etc.) é importante para equilibrar diversidade e pressão seletiva.
+
+Reprodutibilidade estocástica: Cada execução do algoritmo genético pode encontrar uma solução diferente devido à aleatoriedade intrínseca. Ainda que todos atinjam um comportamento funcional (estacionar), podem diferir em estilo de trajetória ou detalhes. É útil realizar múltiplas execuções e comparar as soluções obtidas (o que fizemos para verificar consistência, vide Seção 3.4), embora isso multiplique ainda mais o esforço computacional.
+
+No geral, a neuroevolução adequa-se bem ao problema de estacionamento autônomo em simulação: podemos simular rapidamente muitos estacionamentos, e não temos um modelo simples para programar diretamente a manobra – preferimos que a rede neural aprenda. Além disso, como veremos, nossa função de recompensa combina diversos fatores (distância, alinhamento, tempo, colisão), o que torna a superfície de otimização complexa; um algoritmo global como o AG lida naturalmente com isso.
+
+\section{Plataformas de Simulação e Modelagem de Dinâmica Veicular}
+
+\subsection{Unity3D: Engine de Simulação para Veículos Autônomos}
+
+O Unity3D é uma plataforma de desenvolvimento de jogos e aplicações interativas amplamente utilizada tanto na indústria de entretenimento quanto em simulações científicas e de engenharia. Sua arquitetura baseada em componentes, motor de física integrado (PhysX) e suporte nativo para scripting em C\# tornam-no uma escolha adequada para simulação de veículos autônomos e treinamento de algoritmos de controle.
+
+\subsubsection{Arquitetura e Componentes Principais}
+
+O Unity organiza aplicações em \textbf{cenas} (\textit{scenes}), que contêm \textbf{GameObjects} representando entidades do ambiente virtual. Cada GameObject pode ter múltiplos \textbf{componentes} anexados que definem seu comportamento, aparência e propriedades físicas. Componentes relevantes para simulação veicular incluem:
+
+\begin{itemize}
+    \item \textbf{Transform}: define posição, rotação e escala do objeto no espaço 3D;
+    \item \textbf{Rigidbody}: adiciona propriedades físicas (massa, arrasto, momento angular) e permite que o objeto seja afetado por forças e torques, sendo gerenciado pelo motor de física;
+    \item \textbf{Collider}: define volumes de colisão (BoxCollider, SphereCollider, MeshCollider) para detecção de interações físicas entre objetos;
+    \item \textbf{Scripts (MonoBehaviour)}: código customizado em C\# que implementa lógica de controle, sensoriamento e interação com outros componentes.
+\end{itemize}
+
+\subsubsection{Motor de Física e Integração Temporal}
+
+O Unity utiliza o motor de física PhysX da NVIDIA para simular dinâmica de corpos rígidos \cite{unity2024}. A simulação física opera em uma taxa de atualização fixa (\texttt{FixedUpdate}), tipicamente 50 Hz ($\Delta t = 0{,}02$ s), garantindo estabilidade numérica e determinismo. O método de integração empregado é baseado em Verlet semi-implícito, resolvendo as equações de movimento:
+
+\begin{align}
+\mathbf{v}(t + \Delta t) &= \mathbf{v}(t) + \mathbf{a}(t) \Delta t, \\
+\mathbf{r}(t + \Delta t) &= \mathbf{r}(t) + \mathbf{v}(t + \Delta t) \Delta t,
+\end{align}
+
+onde $\mathbf{r}$, $\mathbf{v}$ e $\mathbf{a}$ são posição, velocidade e aceleração, respectivamente.
+
+Para simulação veicular, pode-se utilizar diretamente o sistema de física do Unity aplicando forças ao Rigidbody (\texttt{AddForce}, \texttt{AddTorque}), ou implementar modelos cinemáticos customizados que atualizam posição e orientação do veículo via \texttt{MovePosition} e \texttt{MoveRotation}, como feito neste trabalho.
+
+\subsubsection{Raycasting e Sensoriamento Virtual}
+
+O Unity fornece APIs eficientes de \textbf{raycasting} para detecção de interseções entre raios e geometrias da cena \cite{lavalle2006}. Essa funcionalidade é essencial para implementação de sensores virtuais tipo LIDAR ou ultrassônicos. A função \texttt{Physics.Raycast} lança um raio de uma origem em uma direção especificada e retorna informações sobre o primeiro objeto atingido (distância, ponto de contato, normal da superfície).
+
+No contexto de veículos autônomos, arrays de raycasts distribuídos radialmente ao redor do veículo podem simular sensores de proximidade. Por exemplo, nove raios espaçados de $-90°$ a $+90°$ com alcance de 12 m fornecem um mapa de distâncias para obstáculos no entorno frontal e lateral do veículo, análogo a um conjunto de sensores ultrassônicos de estacionamento.
+
+\subsubsection{Controle de Escala Temporal}
+
+Uma característica particularmente útil do Unity para treinamento de algoritmos é o controle de escala temporal via \texttt{Time.timeScale}. Ajustando esse parâmetro para valores maiores que 1, a simulação acelera proporcionalmente, permitindo avaliar múltiplos episódios de treinamento em menor tempo real. Por exemplo, \texttt{Time.timeScale = 5} executa a simulação 5 vezes mais rápido, reduzindo o tempo de wall-clock necessário para treinar uma população de controladores. Durante testes e visualização, retorna-se para \texttt{timeScale = 1} para observar o comportamento em tempo real.
+
+\subsubsection{Integração com C\# e ML-Agents}
+
+O Unity suporta scripting em C\#, uma linguagem orientada a objetos de alto desempenho com suporte a tipos genéricos, LINQ e expressões lambda. A implementação de redes neurais e algoritmos genéticos pode ser feita inteiramente em C\# dentro do ambiente Unity, evitando overhead de comunicação inter-processos com frameworks externos.
+
+Opcionalmente, o pacote \textbf{ML-Agents Toolkit} da Unity Technologies fornece integração com Python e bibliotecas de aprendizado por reforço (TensorFlow, PyTorch), permitindo treinar agentes usando PPO, SAC ou outros algoritmos. No presente trabalho, optou-se por implementação customizada do AG em C\# para maior controle e simplicidade, utilizando a infraestrutura de ambientes e sensoriamento do ML-Agents como base, mas sem o sistema de treinamento Python.
+
+\subsection{Fundamentos de Dinâmica e Cinemática Veicular}
+
+\subsubsection{Modelo Cinemático de Bicicleta (Bicycle Model)}
+
+O modelo cinemático de bicicleta é uma aproximação amplamente utilizada para veículos de passeio em manobras de baixa velocidade, onde os efeitos inerciais e de derrapagem lateral são desprezíveis \cite{polack2017,siegwart2011}. Este modelo reduz o veículo de quatro rodas a uma representação bidimensional com duas rodas virtuais: uma na dianteira (esterçável) e outra na traseira (fixa no eixo longitudinal), separadas pela distância entre eixos $L$.
+
+As variáveis de estado do modelo são:
+
+\begin{itemize}
+    \item $(x, y)$: posição do centro de gravidade (CG) do veículo no plano horizontal;
+    \item $\theta$: orientação (heading) do veículo em relação ao eixo $x$ global;
+    \item $v$: velocidade linear do CG.
+\end{itemize}
+
+As entradas de controle são:
+
+\begin{itemize}
+    \item $\delta$: ângulo de esterçamento das rodas dianteiras;
+    \item $a$: aceleração longitudinal.
+\end{itemize}
+
+Assumindo velocidade pura de rolagem (sem deslizamento lateral), as equações cinemáticas são:
+
+\begin{align}
+\dot{x} &= v \cos(\theta), \\
+\dot{y} &= v \sin(\theta), \\
+\dot{\theta} &= \frac{v}{L} \tan(\delta), \\
+\dot{v} &= a.
+\end{align}
+
+Para velocidades muito baixas, a aproximação $\tan(\delta) \approx \delta$ é válida, linearizando a equação de guinada. Alternativamente, para melhor fidelidade em manobras com esterçamento moderado a elevado, utiliza-se a formulação baseada no \textbf{ângulo de deslizamento lateral} $\beta$ no centro de gravidade:
+
+\begin{align}
+\beta &= \arctan\!\bigl(0{,}5 \cdot \tan(\delta)\bigr), \\
+\dot{\theta} &= \frac{v}{L} \sin(2\beta), \\
+\dot{x} &= v \cos(\theta + \beta), \\
+\dot{y} &= v \sin(\theta + \beta).
+\end{align}
+
+Esta formulação aproxima melhor o comportamento do veículo em curvas fechadas típicas de manobras de estacionamento.
+
+\subsubsection{Geometria de Ackermann}
+
+A geometria de Ackermann descreve a relação entre os ângulos de esterçamento das rodas dianteiras esquerda e direita necessária para que ambas executem trajetórias circulares concêntricas sem deslizamento lateral \cite{rajamani2012}. Idealmente:
+
+\begin{equation}
+\cot(\delta_i) - \cot(\delta_o) = \frac{w}{L},
+\end{equation}
+
+onde $\delta_i$ e $\delta_o$ são os ângulos das rodas interna e externa à curva, $w$ é a bitola (distância entre rodas esquerda-direita) e $L$ é a distância entre eixos. Na prática, define-se um \textbf{ângulo de esterçamento médio} $\delta$ representando a direção efetiva, e o modelo de bicicleta utiliza esse ângulo simplificado.
+
+\subsubsection{Dinâmica de Arrasto e Frenagem}
+
+Em baixas velocidades, a principal resistência ao movimento provém de atrito de rolagem e arrasto aerodinâmico (este último geralmente desprezível abaixo de 10 m/s). Modela-se uma força de arrasto proporcional à velocidade:
+
+\begin{equation}
+F_{\text{drag}} = -k_d \cdot v,
+\end{equation}
+
+onde $k_d$ é o coeficiente de arrasto linearizado. Adicionalmente, modelam-se freios que aplicam desaceleração quando o comando de aceleração se opõe ao movimento atual:
+
+\begin{equation}
+a_{\text{brake}} = -\text{sgn}(v) \cdot B \cdot |a_{\text{cmd}}| \cdot \mathds{1}_{(\text{sgn}(v) \neq \text{sgn}(a_{\text{cmd}}))},
+\end{equation}
+
+onde $B$ é a máxima desaceleração de frenagem, $a_{\text{cmd}}$ é o comando de aceleração, e $\mathds{1}_{(\cdot)}$ é a função indicadora.
+
+\subsubsection{Dinâmica de Esterçamento}
+
+Veículos reais não conseguem alterar instantaneamente o ângulo de esterçamento devido à inércia do sistema de direção e limitações do atuador (motor de direção assistida) \cite{rajamani2012}. Modela-se essa limitação via uma dinâmica de primeira ordem com saturação de taxa:
+
+\begin{equation}
+\delta(t + \Delta t) = \delta(t) + \text{clip}\!\bigl(\delta_{\text{cmd}} - \delta(t), -R_s \Delta t, R_s \Delta t\bigr),
+\end{equation}
+
+onde $R_s$ é a taxa máxima de variação do esterçamento (rad/s) e $\text{clip}(\cdot)$ satura o incremento dentro dos limites especificados. Tipicamente, $R_s \approx 1{,}5$ a $2{,}5$ rad/s para veículos de passeio.
+
+\subsubsection{Parâmetros Típicos de Veículos de Passeio}
+
+Para um veículo compacto típico, os seguintes parâmetros são representativos:
+
+\begin{itemize}
+    \item Distância entre eixos: $L = 2{,}5$ a $2{,}7$ m;
+    \item Bitola: $w = 1{,}5$ a $1{,}6$ m;
+    \item Comprimento total: 4,0 a 4,5 m;
+    \item Largura total: 1,7 a 1,9 m;
+    \item Ângulo máximo de esterçamento: $\delta_{\max} = 30°$ a $35°$ ($\approx 0{,}52$ a $0{,}61$ rad);
+    \item Raio mínimo de giro: 5,0 a 6,0 m;
+    \item Aceleração máxima: $A_{\max} = 8$ a $12$ m/s²;
+    \item Desaceleração máxima de frenagem: $B = 10$ a $15$ m/s²;
+    \item Velocidade máxima típica para manobras: $v_{\max} = 5$ a $8$ m/s (18 a 29 km/h).
+\end{itemize}
+
+Esses parâmetros foram utilizados como referência na configuração do modelo veicular implementado no Unity, garantindo comportamento cinemático realista para validação do controlador neuroevolutivo em um cenário representativo de estacionamento urbano.
+
+Os conceitos apresentados neste capítulo fornecem a base teórica necessária para compreender a arquitetura e funcionamento do sistema de estacionamento autônomo desenvolvido. O próximo capítulo detalha a metodologia de implementação, integrando os elementos teóricos aqui discutidos em um sistema prático de treinamento e avaliação de controladores neurais via algoritmos genéticos em ambiente Unity3D.
+
+% ----------------------------------------------------------
+% Metodologia
+% ----------------------------------------------------------
+\cleardoublepage
+\chapter{Metodologia}
+
+Neste capítulo é descrita a metodologia empregada no desenvolvimento e experimentação do sistema de estacionamento autônomo proposto. Abordam-se a construção do ambiente de simulação, a configuração e implementação da arquitetura do sistema (agente veicular, sensores, controlador neural e algoritmo genético), bem como os detalhes da função de recompensa e métricas utilizadas para avaliar o desempenho de estacionamento. Também são explicados os procedimentos de treinamento evolutivo, incluindo os parâmetros adotados para a execução do AG (tamanho da população, número de gerações, taxas de crossover e mutação, elitismo etc.) e os critérios de parada. Por fim, descreve-se a estratégia de validação empregada, com testes de generalização do agente treinado em condições diferentes das vistas no treinamento.
+
+\section{Ambiente de Simulação}
+
+Os experimentos foram conduzidos em um ambiente simulado desenvolvido na plataforma Unity3D. Utilizou-se o Unity tanto para reproduzir a dinâmica aproximada de um veículo quanto para facilitar a criação de cenários de estacionamento controlados. A simulação consiste em um estacionamento simplificado, delimitado por linhas e paredes, contendo vagas e obstáculos (como outros carros estacionados adjacentes). A escolha por um ambiente virtual se deu para viabilizar a avaliação de centenas de milhares de tentativas de estacionamento de forma rápida e segura – algo impraticável no mundo real. Sistemas avançados de mapeamento visual e localização para estacionamentos \cite{huang2018,zhao2019} e soluções de estacionamento autônomo de longo alcance \cite{khalid2023} demonstram o crescente interesse em tecnologias para ambientes de estacionamento.
+
+O cenário principal configurado foi o de uma vaga de estacionamento perpendicular entre dois carros (um à esquerda e outro à direita), simulando uma manobra de ré em shopping/garagem. O veículo autônomo (agente) deve iniciar alguns metros à frente da vaga e manobrar para dentro dela de marcha à ré, sem colidir com os carros laterais nem com a parede ou limite ao fundo da vaga. A vaga tem dimensões compatíveis com o tamanho do carro, deixando margem de poucos centímetros de cada lado quando o carro está centralizado – um desafio que exige precisão da manobra, conforme ilustrado na Figura~\ref{fig:ambiente}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{ambiente.png}
+\caption{Ambiente de simulação do estacionamento autônomo em Unity3D.}
+\label{fig:ambiente}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+
+
+Para aumentar a robustez do treinamento, a posição inicial do carro foi aleatorizada dentro de certos limites a cada episódio: a cada tentativa de estacionamento, o carro começava em uma posição ligeiramente diferente (variando alguns metros em torno de uma posição base pré-definida). Essa randomização força o agente a aprender uma estratégia geral de estacionamento em vez de memorizar um único trajeto fixo desde uma posição específica. Assim, ao longo do treinamento evolutivo, os indivíduos foram avaliados em diversas configurações iniciais, o que favorece a evolução de um controlador mais genérico e capaz de se reajustar para variações do cenário.
+
+A física do veículo na simulação foi configurada utilizando um modelo cinemático simplificado baseado na geometria de Ackermann, apropriado para manobras de baixa velocidade como o estacionamento. Este modelo descreve o movimento de um veículo de quatro rodas onde as rodas dianteiras podem esterçar e as rodas traseiras permanecem paralelas ao eixo longitudinal do chassi.
+
+\subsection{Modelo Cinemático do Veículo}
+
+O modelo cinemático implementado considera o veículo como um corpo rígido movendo-se em um plano bidimensional. As equações de movimento baseiam-se nas seguintes variáveis de estado:
+
+\begin{itemize}
+    \item $(x, z)$: posição do centro de massa do veículo no plano horizontal (coordenadas globais);
+    \item $\theta$: orientação (heading) do veículo em relação ao eixo $x$ global (em radianos);
+    \item $v$: velocidade linear do centro de massa do veículo (positiva para frente, negativa para ré).
+\end{itemize}
+
+Os comandos de controle fornecidos pela rede neural são:
+
+\begin{itemize}
+    \item $\delta$: ângulo de esterçamento das rodas dianteiras, limitado a $|\delta| \leq \delta_{\max} = 0{,}5$ rad ($\approx 28{,}6°$);
+    \item $a$: comando de aceleração/desaceleração normalizado no intervalo $[-1, +1]$.
+\end{itemize}
+
+A dinâmica do veículo é descrita pelo modelo cinemático de bicicleta (bicycle model), que aproxima o comportamento de Ackermann considerando uma única roda virtual na dianteira e outra na traseira, separadas pela distância entre eixos $L = 2{,}0$ m. A atualização dos estados a cada passo de tempo $\Delta t$ segue as equações:
+
+\begin{align}
+\dot{v} &= a \cdot A_{\max} - k_d \cdot v - \text{sgn}(v) \cdot B \cdot |a| \cdot \mathds{1}_{(\text{sgn}(v) \neq \text{sgn}(a))}, \\
+v &\leftarrow \text{clip}(v, -v_{\max}, v_{\max}), \\
+\beta &= \arctan\!\bigl(0{,}5 \cdot \tan(\delta)\bigr), \\
+\dot{\theta} &= \frac{v}{L} \sin(2\beta), \\
+\dot{x} &= v \cos(\theta), \\
+\dot{z} &= v \sin(\theta),
+\end{align}
+
+onde $\beta$ é o ângulo de deslizamento lateral (slip angle) no centro de massa, $A_{\max} = 10$ m/s² é a aceleração máxima, $k_d = 1{,}5$ s$^{-1}$ é o coeficiente de arrasto (drag), $B = 15$ m/s² é a desaceleração de frenagem quando o comando de aceleração se opõe ao sentido do movimento, e $v_{\max} = 6$ m/s é a velocidade máxima. A função $\text{sgn}(\cdot)$ retorna o sinal do argumento, e $\mathds{1}_{(\cdot)}$ é a função indicadora. A função $\text{clip}(v, v_{\min}, v_{\max})$ satura a velocidade dentro dos limites permitidos.
+
+Adicionalmente, implementou-se uma dinâmica de primeira ordem para o ângulo de esterçamento, evitando mudanças instantâneas irrealistas no volante:
+
+\begin{equation}
+\delta_{atual} \leftarrow \delta_{atual} + \text{clip}\!\bigl(\delta_{comando} - \delta_{atual}, -R_s \Delta t, R_s \Delta t\bigr),
+\end{equation}
+
+onde $R_s = 1{,}8$ rad/s é a taxa máxima de variação do esterçamento. Isso introduz um pequeno atraso entre o comando da rede neural e a resposta efetiva do veículo, tornando o controle mais realista.
+
+Os parâmetros físicos escolhidos aproximam um veículo de passeio compacto típico, com dimensões de $4{,}0$ m de comprimento, $1{,}8$ m de largura e distância entre eixos de $2{,}0$ m. A taxa de atualização da simulação foi configurada em 50 Hz (escala temporal 5$\times$ em relação ao tempo real durante treinamento, reduzindo para 1$\times$ durante testes), garantindo estabilidade numérica na integração das equações de movimento.
+
+Este modelo cinemático simplificado é adequado para manobras de estacionamento, onde as velocidades são baixas e os efeitos dinâmicos (forças laterais, transferência de carga, derrapagem) são desprezíveis. A ausência de modelagem completa de transmissão, motor e suspensão reduz a complexidade computacional, permitindo avaliar milhares de controladores durante o processo evolutivo sem comprometer a fidelidade qualitativa do comportamento veicular.
+
+\section{Arquitetura do Sistema de Estacionamento Autônomo}
+
+A arquitetura do sistema desenvolvido pode ser dividida em quatro componentes principais: (i) o agente veicular (o modelo de carro simulado) com seus sensores de ambiente; (ii) o controlador neural (rede neural MLP) que toma decisões de direção e velocidade com base nas leituras desses sensores; (iii) o algoritmo genético responsável por treinar os parâmetros da rede neural; e (iv) a definição da função de recompensa que guia o aprendizado, juntamente com as métricas de avaliação de desempenho.
+
+\subsection{Agente (Veículo) e Sensores}
+
+No contexto do agente autônomo modelado, as entradas sensoriais são adquiridas e normalizadas a cada iteração do motor físico, compondo um vetor de dezenove observações que integra percepção de proximidade, orientação e estado cinemático. Os sensores virtuais foram configurados de modo a reproduzir grandezas obtiveis em um veículo real equipado com detecção de obstáculos e unidades inerciais, assegurando que a rede neural receba informações espacialmente coerentes com a geometria efetiva da vaga e com a pose do veículo. Todos os valores são convertidos para intervalos adimensionais controlados, permitindo que o controlador evolutivo trate magnitudes heterogêneas em uma base numérica homogênea. Abaixo discorre-se mais sobre o detalhamento de cada sensor:
+
+\begin{itemize}
+    \item Sensores de proximidade por varredura radial: nove feixes coplanares distribuídos entre -90° e +90° em relação à dianteira medem a distância até o primeiro obstáculo dentro de 12 m; cada leitura é normalizada como 1 - (d/12), retornando 0 para ausência de obstáculo no alcance e aproximando-se de 1 conforme o obstáculo se aproxima, análogos a sensores ultrassônicos ou LIDAR.
+    \item Distância normalizada até a boca da vaga: módulo do vetor que liga o centro do veículo ao ponto de entrada, dividido por 20 m para manter o valor no intervalo [0,1], oferecendo noção da separação linear até o início da manobra.
+    \item Ângulo relativo até a boca da vaga: ângulo assinado entre a orientação frontal do veículo e o vetor em direção à boca, projetado no plano horizontal e normalizado por 180°, provendo referência direcional em unidades adimensionais entre -1 e +1.
+    \item Offset lateral em coordenadas da vaga: projeção do deslocamento do veículo sobre o eixo transversal da vaga, dividida pela semi-largura acrescida de 0,5 m, resultando em valor saturado em [-1, +1] que expressa quão deslocado o veículo está em relação ao centro lateral.
+    \item Offset longitudinal em coordenadas da vaga: componente do deslocamento ao longo do eixo longitudinal da vaga, normalizado pela semi-extensão acrescida de 1,0 m, indicando posição relativa no sentido de entrada e saída dentro do intervalo [-1, +1].
+    \item Erro angular em relação ao eixo da vaga: ângulo assinado entre o rumo atual e o eixo longitudinal da vaga, normalizado por 180°, refletindo o desalinhamento de orientação em unidade adimensional.
+    \item Velocidade linear normalizada: módulo da velocidade instantânea dividido pelo limite operacional de 6 m/s, permitindo que o controlador avalie o estado cinemático entre repouso (0) e velocidade máxima (1).
+    \item Codificação trigonométrica do heading global: seno e cosseno do ângulo de rumo atual, fornecendo representação contínua e livre de descontinuidades da orientação absoluta do veículo.
+    \item Distância normalizada até o centro da vaga: módulo do vetor até o centro geométrico da vaga, dividido por 20 m, descrevendo a separação residual até o posicionamento final pretendido.
+    \item Ângulo relativo até o centro da vaga: ângulo assinado entre a orientação frontal e o vetor que aponta para o centro da vaga, normalizado por 180°, funcionando como segundo indicador direcional de referência para o ajuste fino da manobra.
+\end{itemize}
+
+Opcionalmente, poderiam ser incluídos mais sensores, como visão por câmera. Entretanto, para manter o estado do agente relativamente simples e de fácil interpretação pela rede, achou-se melhor restringir aos sensores de distância e informações acima.
+
+Durante cada episódio de simulação, esses sensores são atualizados continuamente a cada passo de tempo e seus valores alimentam a rede neural de controle para decidir a ação seguinte. Vale ressaltar que não se utilizou nenhum sensor que desse ao agente ``conhecimento'' privilegiado do ambiente além do que um carro real poderia ter – por exemplo, o agente não recebe coordenadas absolutas ou mapas completos, apenas percepções locais (distâncias, ângulos relativos) semelhantes às que um veículo real obteria de sensores onboard. A Figura~\ref{fig:diagrama_sistema} ilustra a arquitetura geral do sistema e a interação entre seus componentes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{diagrama_sistema.png}
+\caption{Diagrama da arquitetura do sistema de estacionamento autônomo.}
+\label{fig:diagrama_sistema}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+\subsection{Controlador Neural (Rede MLP)}
+
+O controlador neural é uma rede neural MLP de três camadas (além da de entrada e saída), definida para receber as leituras dos sensores do veículo e produzir comandos de controle contínuos. A arquitetura utilizada teve, empiricamente, três camadas ocultas com 32, 16 e 8 neurônios, respectivamente, seguidas de uma camada de saída com 2 neurônios. As funções de ativação nas camadas ocultas foram do tipo ReLU (linear retificada), escolhidas por sua simplicidade e por facilitarem a convergência (evitando saturação). A camada de saída utilizou funções de ativação adequadas à natureza dos comandos: para o neurônio de esterçamento aplicou-se uma função tanh (hiperbólica) para limitar o valor entre -1 e 1 (que é então escalonado ao ângulo máximo de giro do volante); para o neurônio de aceleração utilizou-se também tanh, onde valores positivos correspondem a acelerar para frente e negativos a acelerar de ré (ou frear). Dessa forma, a rede pode comandar tanto marcha à ré quanto avanço para frente conforme necessário, e graus intermediários de aceleração/esterçamento.
+
+Em resumo, a cada instante $t$ a rede neural lê o vetor de entradas $s(t)$ (sensores e estado do carro) e produz um vetor de ações $\mathbf{a}(t)$:
+
+\begin{equation}
+    \mathbf{a}(t) = [\delta(t), v(t)]
+\end{equation}
+
+onde $\delta(t)$ é o comando de direção (ângulo do volante) e $v(t)$ é o comando de velocidade (positiva para frente, negativa para ré). Esses comandos são aplicados ao veículo na simulação, que então evolui para um novo estado no próximo passo, quando uma nova percepção é feita, e assim por diante. Nesse sentido, a rede neural atua em malha fechada, gerando um controle em tempo real para o veículo.
+
+Os pesos iniciais da rede neural são configurados aleatoriamente (amostrados de uma distribuição uniforme pequena). Cada indivíduo no Algoritmo Genético corresponde a um conjunto completo de pesos dessa rede. Foram codificados todos os pesos e bias da MLP em um cromossomo (vetor) contínuo para ser manipulado pelo AG. 
+
+No caso da arquitetura 32-16-8 mencionada, com 19 entradas sensoriais, a contagem total de parâmetros da rede é calculada como segue:
+
+\begin{itemize}
+    \item Camada de entrada para primeira camada oculta (32 neurônios): $19 \times 32 = 608$ pesos $+ 32$ biases $= 640$ parâmetros;
+    \item Primeira para segunda camada oculta (16 neurônios): $32 \times 16 = 512$ pesos $+ 16$ biases $= 528$ parâmetros;
+    \item Segunda para terceira camada oculta (8 neurônios): $16 \times 8 = 128$ pesos $+ 8$ biases $= 136$ parâmetros;
+    \item Terceira camada oculta para camada de saída (2 neurônios): $8 \times 2 = 16$ pesos $+ 2$ biases $= 18$ parâmetros.
+\end{itemize}
+
+Portanto, o cromossomo contém $640 + 528 + 136 + 18 = 1322$ genes (parâmetros) que o AG deve otimizar. Trata-se de um espaço de busca de alta dimensionalidade, mas dentro do que algoritmos genéticos conseguem lidar, dado tempo suficiente e uma função de aptidão bem definida.
+
+Quanto à implementação, a rede neural foi integrada à simulação Unity, com a implementação da inferência da rede dentro do Unity em C\#, para que cada episódio de simulação pudesse ser executado totalmente dentro do engine. Ou seja, para avaliar um indivíduo, o Unity carregava seus pesos na instância da rede neural do agente e simulava a cena. Esse arranjo evitou a necessidade de comunicação contínua Unity-Python durante o loop evolutivo, reduzindo overhead. Note-se que não foram utilizados os algoritmos de treinamento do Unity ML-Agents, apenas houve um beneficiamento da infraestrutura de ambiente e agentes para posicionar veículos e detectar recompensas. Todo o laço evolutivo (seleção, crossover, mutação, iteração de gerações) foi implementado em código C\# customizado, chamando a simulação Unity para cada indivíduo.
+
+\subsection{Configuração do Algoritmo Genético}
+
+O Algoritmo Genético empregado para treinar a rede neural seguiu o modelo padrão descrito na Seção 3.3, com adaptações específicas para o problema de estacionamento. Os principais parâmetros e configurações escolhidos foram:
+
+\begin{itemize}
+    \item \textbf{Tamanho da População}: 50 indivíduos por geração. Este número é um compromisso entre diversidade e custo computacional. Populações menores (por exemplo, 20 ou 30) foram testadas inicialmente, mas apresentaram mais estagnação em ótimos locais; populações muito grandes tornariam cada geração demorada. Com 50 indivíduos, foi possível observar uma melhora consistente nas primeiras gerações e mantivemos um custo gerenciável.
+    
+    \item \textbf{Seleção dos Pais}: Torneio de tamanho 3, conforme discutido. A cada reprodução, selecionam-se dois pais através de dois torneios distintos de 3 indivíduos cada (podendo eventualmente um mesmo indivíduo ser escolhido duas vezes, caso vença diferentes torneios – o que equivale a permitir auto cruzamento em raros casos). O torneio com $k=3$ confere pressão seletiva moderada: os melhores indivíduos têm alta chance de serem escolhidos, mas indivíduos medianos eventualmente também podem gerar filhos se caírem num torneio sem a presença dos líderes, mantendo diversidade.
+    
+    \item \textbf{Crossover}: Crossover de um ponto, aplicado aos pares de pais para gerar dois filhos. Cada par de pais gera até dois descendentes, preenchendo a nova população (exceto vagas de elites) até atingir 50 indivíduos. A taxa de crossover efetivamente é 100\% (sempre cruzamos os pais selecionados; não há indivíduos simplesmente clonados dos pais além dos elites).
+    
+    \item \textbf{Mutação}: Mutação gaussiana aplicada em todos os genes de todos os filhos gerados, com probabilidade de mutação de 100\% (ou seja, cada gene é perturbado, sem deixar genes intactos, mas o valor da perturbação pode ser muito pequeno com alta probabilidade). Basicamente, usamos $\mathcal{N}(0, \sigma)$ com $\sigma = 0{,}05$ constante. Essa $\sigma$ (5\% da amplitude) foi calibrada para proporcionar passos de ajuste sutis nos pesos – mutações muito grandes faziam os descendentes frequentemente perderem completamente o comportamento dos pais (fitness caía para valores ruins), enquanto mutações menores que 5\% tornavam a exploração muito lenta. Adicionalmente, como mencionado, implementamos a inserção de \textasciitilde{}2 indivíduos aleatórios por geração (5\% da população) para incorporar diversidade (imigrantes).
+    
+    \item \textbf{Elitismo}: 2 melhores indivíduos copiados sem alterações para a próxima geração. Esses indivíduos elitistas não sofrem mutação nem crossover, preservando integralmente os controladores de maior aptidão encontrados.
+    
+    \item \textbf{Avaliação dos Indivíduos}: Cada indivíduo é avaliado em um episódio completo de estacionamento na simulação. Importante: inicialmente foi considerado avaliar cada indivíduo em múltiplos episódios (por exemplo, 3 tentativas com condições iniciais diferentes) e fazer a média das aptidões para reduzir a influência de sorte/azar de uma posição inicial específica. No entanto, devido ao alto custo computacional, essa abordagem foi simplificada: Foi utilizado um único episódio por indivíduo por geração. A aleatorização das condições iniciais a cada geração já confere uma certa diversidade de cenários para cada indivíduo ao longo do treinamento, então foi assumido que, ao longo das gerações, cada controlador será testado em várias situações distintas (a cada geração, se ele permanecer, verá uma inicialização diferente). Isso se provou suficiente, e optar por 3 episódios por indivíduo triplicaria o tempo de treino. Portanto, evalPerIndividual = 1 no pseudocódigo final (ver Apêndice A).
+\end{itemize}
+
+\begin{table}[htb]
+\centering
+\caption{Parâmetros do Algoritmo Genético}
+\label{tab:ga_params}
+\begin{tabular}{ll}
+\hline
+\textbf{Parâmetro} & \textbf{Valor} \\ \hline
+Tamanho da População & 50 \\
+Método de Seleção & Torneio (tamanho 3) \\
+Taxa de Crossover & 100\% (Um ponto) \\
+Taxa de Mutação & 100\% (Gaussiana, $\sigma=0.05$) \\
+Elitismo & 2 indivíduos \\
+Gerações & 1500 \\ \hline
+\end{tabular}
+\legend{Fonte: O Autor (2025)}
+\end{table}
+
+\section{Função de Recompensa e Métricas de Avaliação}
+
+Projetar a função de recompensa (ou função de aptidão) adequada foi um passo crucial, pois ela guia todo o processo de aprendizado evolutivo. Para que o algoritmo genético evolua comportamentos desejados, a recompensa deve refletir fielmente o que consideramos um estacionamento bem-sucedido, além de fornecer sinais para guiar comportamentos intermediários, evitando um cenário de recompensa ``tudo ou nada'' que dificultaria o aprendizado. Neste capítulo, são descritos os componentes de recompensa e penalização definidos, bem como as métricas usadas para avaliar quantitativamente o desempenho do agente.
+
+Os objetivos qualitativos do comportamento desejado permanecem quatro: (i) alcançar a vaga designada e imobilizar o veículo dentro de seus limites; (ii) manter-se centralizado e alinhado segundo os eixos da vaga; (iii) evitar colisões com qualquer obstáculo durante a manobra; e (iv) concluir o estacionamento com eficiência temporal e cinemática. A função de aptidão implementada no script dos agentes traduz tais objetivos em componentes de recompensa e penalização acumulados a cada iteração do motor físico, todos expressos em unidades adimensionais e somados durante o episódio.
+
+A função de recompensa implementada possui múltiplos componentes que guiam o aprendizado do controlador neural. A cada passo de simulação $k$, a variação incremental de aptidão $\Delta F_k$ é calculada como a soma de termos que avaliam:
+
+\begin{itemize}
+    \item \textbf{Recompensa de sucesso}: Ao detectar que os quatro cantos do veículo (derivados do colisor real do agente) encontram-se dentro do volume da vaga, com uma margem de tolerância de 0,08 m, a execução é encerrada e acrescenta-se um bônus terminal fixo de $+400$ pontos. Não há requerimento de permanência adicional nem bônus discreto proporcional ao desalinhamento final; a qualidade da pose já foi incorporada ao longo do episódio por termos contínuos.
+
+    \item \textbf{Penalidade por colisão}: Sempre que o carro colide com objetos pertencentes à máscara de obstáculos, atribui-se uma penalidade imediata de $-5$ pontos e o episódio é finalizado, eliminando a possibilidade de receber o bônus de sucesso.
+
+    \item \textbf{Eventos discretos de entrada/saída da vaga}: Bônus de $+10$ pontos ao cruzar a boca da vaga pela primeira vez (entrada); penalidade de $-8$ pontos ao sair da região interna após tê-la adentrado; pequena penalidade de $-0{,}002$ por passo permanecendo dentro (para desencorajar estacionamento excessivamente lento); e penalidade de $-0{,}001$ por passo quando fora da vaga após já ter iniciado tentativa de estacionamento.
+
+    \item \textbf{Progresso geométrico}: Recompensa igual à redução de distância $d_{k-1} - d_k$ em relação ao ponto de referência (boca da vaga enquanto fora, ou centro da vaga quando dentro). Quanto maior a aproximação por passo, maior a recompensa; afastamento gera penalidade.
+
+    \item \textbf{Alinhamentos de orientação e deslocamento}: Penalidades proporcionais ao desalinhamento angular do veículo. O termo $-0{,}30 \, H_k$ penaliza o alinhamento incorreto do eixo longitudinal do veículo com o eixo global $x$ (idealmente, o veículo deve estar perpendicular ao eixo da via). O termo $-0{,}20 \, D_k$ penaliza quando o vetor velocidade não aponta na direção desejada (direção ao alvo). O termo $-0{,}20 \, L_k$ penaliza desvio lateral em relação à linha central da vaga, sendo $L_k$ uma função saturada do erro transversal normalizado pela largura da vaga.
+
+    \item \textbf{Custo temporal}: Penalidade fixa de $-0{,}0025$ por passo de simulação, incentivando manobras mais rápidas.
+
+    \item \textbf{Penalidade por velocidade excessiva próximo à vaga}: Quando o veículo está a menos de 1,5 m do centro da vaga, aplica-se $-0{,}05 \, |v_k|$ para desencorajar colisões por excesso de velocidade.
+
+    \item \textbf{Bônus por permanência interna}: Estando dentro da região da vaga, adiciona-se $+0{,}01$ por passo, reforçando o comportamento de permanecer estacionado.
+
+    \item \textbf{Penalidade por esterçamento em movimento fora da vaga}: Enquanto fora da vaga, subtrai-se $0{,}02 \, S_k \, V_k$, onde $S_k$ e $V_k$ são magnitudes normalizadas de esterço e velocidade, respectivamente, desencorajando manobras desnecessariamente bruscas.
+
+    \item \textbf{Penalidade por orbitar distante}: Quando o centro do veículo está a mais de (semi-comprimento da vaga $+$ 6 m) do centro da vaga, aplica-se $-0{,}02$ por passo, evitando que o agente fique vagando longe do objetivo.
+\end{itemize}
+
+Formalmente, a variação de aptidão a cada passo $k$ é expressa por:
+
+\begin{align}
+\Delta F_k &= 10\,\mathbf{1}_{(\neg I_{k-1}\land I_k)}
+- 8\,\mathbf{1}_{(I_{k-1}\land \neg I_k)}
+- 0{,}002\,\mathbf{1}_{(I_{k-1}\land I_k)}
+- 0{,}001\,\mathbf{1}_{(\neg I_k \land T_k)} \nonumber \\
+  &\quad +\underbrace{\bigl(d_{k-1}-d_k\bigr)}_{\text{progresso}}
+- 0{,}30\,H_k
+- 0{,}20\,D_k
+- 0{,}20\,L_k
+- 0{,}0025 \nonumber \\
+  &\quad - 0{,}05\,|v_k|\,\mathbf{1}_{(c_k<1{,}5)}
++ 0{,}01\,\mathbf{1}_{(I_k)}
+- 0{,}02\,S_k\,V_k\,\mathbf{1}_{(\neg I_k)}
+- 0{,}02\,\mathbf{1}_{(\neg I_k \land f_k)} \, ,
+\end{align}
+
+onde:
+
+\begin{itemize}
+    \item $I_k$ indica ``dentro da vaga'' no passo $k$; $\mathbf{1}_{(\cdot)}$ é a função indicadora;
+    \item $T_k$ é verdadeiro quando o agente já tentou estacionar ao menos uma vez (após cruzar a boca);
+    \item $d_k$ é a distância até a boca enquanto $\neg I_k$ ou até o centro quando $I_k$;
+    \item $H_k=\bigl|\mathbf{f}_k\cdot\mathbf{e}_x\bigr|$ é o alinhamento do rumo com o eixo global $x$;
+    \item $D_k=\hat{\mathbf{v}}_k\cdot\hat{\mathbf{d}}_k$ mede a orientação do deslocamento em relação à direção desejada (zero se $\mathbf{v}_k=\mathbf{0}$);
+    \item $L_k=\min\!\left\{1,\ \dfrac{|\ell_k|}{w_k+0{,}5}\right\}$ é a penalidade por desvio lateral ($\ell_k$ é o offset transversal e $w_k$ a semi-largura efetiva da vaga);
+    \item $v_k$ é a velocidade linear; $c_k$ é a distância ao centro da vaga;
+    \item $S_k=\min\!\left\{1,\dfrac{|\delta_k|}{\delta_{\max}}\right\}$ e
+      $V_k=\min\!\left\{1,\dfrac{|v_k|}{v_{\max}}\right\}$ são as magnitudes normalizadas de esterço e velocidade;
+    \item $f_k$ é verdadeiro quando a distância ao centro excede $(\text{meia-extensão da vaga})+6$ m (órbita distante).
+\end{itemize}
+
+A aptidão acumulada ao final do episódio é
+\begin{equation}
+F=\sum_k \Delta F_k\,,
+\end{equation}
+acrescida, quando aplicável, do bônus terminal de $+400$ pontos pelo estacionamento completo, ou subtraída de $5$ pontos em caso de colisão e $10$ pontos em caso de timeout (exceder 15 s sem estacionar).
+
+\begin{table}[H]
+\centering
+\caption{Métricas de Avaliação de Desempenho}
+\label{tab:metrics}
+\begin{tabular}{lp{8cm}}
+\hline
+\textbf{Métrica} & \textbf{Descrição} \\ \hline
+Taxa de Sucesso & Percentual de episódios em que o veículo estacionou corretamente na vaga. \\
+Taxa de Colisão & Percentual de episódios que terminaram em colisão. \\
+Tempo Médio & Tempo médio gasto para completar a manobra (apenas sucessos). \\
+Passos Médios & Número médio de passos de simulação até o sucesso. \\
+Erro de Distância & Distância final entre o centro do veículo e o centro da vaga. \\
+Erro de Alinhamento & Diferença angular final entre o veículo e a vaga. \\ \hline
+\end{tabular}
+\legend{Fonte: O Autor (2025)}
+\end{table}
+
+Ao término de cada episódio são ainda registradas métricas auxiliares (tempo total, número de passos, deslocamento lateral médio, alinhamento médio, velocidade média, etc.), utilizadas exclusivamente para análise estatística posterior e não participando diretamente da função de aptidão durante o treinamento.
+
+\subsection{Configuração Completa da Função de Recompensa}
+
+A função de recompensa completa implementada no sistema combina diversos componentes para guiar o aprendizado evolutivo:
+
+\textbf{Componentes de Recompensa:}
+\begin{itemize}
+\item Bônus de sucesso: +400 pontos ao estacionar completamente
+\item Progresso geométrico: +1,0 por aproximação ao alvo
+\item Alinhamento de orientação: +0,30 por similaridade direcional
+\item Direção de deslocamento: +0,20 por movimento na direção correta
+\item Bônus de entrada na vaga: +50 pontos (uma única vez)
+\item Permanência dentro da vaga: +1,0 por passo
+\end{itemize}
+
+\textbf{Penalidades:}
+\begin{itemize}
+\item Colisão: -5 pontos e término do episódio
+\item Custo temporal: -0,02 por passo
+\item Deslocamento lateral: até -0,20 por passo
+\item Velocidade excessiva próximo ao alvo: até -0,50 por passo
+\item Esterçamento em movimento (fora da vaga): até -0,15 por passo
+\item Permanência distante após tentativa: -0,10 por passo
+\item Saída da vaga após entrada: -20 pontos
+\item Tempo limite excedido: -50 pontos
+\end{itemize}
+\section{Procedimento de Treinamento e Critérios de Parada}
+Conforme mencionado, o treinamento neuroevolutivo foi executado com uma população de 50 controladores ao longo de 1500 gerações. Em cada geração, cada indivíduo (rede neural) foi avaliado em um episódio de estacionamento com condições iniciais aleatórias dentro dos limites estabelecidos. Após a avaliação de todos, aplicou-se o Algoritmo Genético para gerar a próxima geração. A Figura~\ref{fig:fluxograma_ga} resume esse loop de treinamento genético. No pseudocódigo simplificado apresentado no Apêndice A, pode-se observar a estrutura implementada, incluindo a avaliação de indivíduos, coleta de estatísticas e operações genéticas de seleção, crossover e mutação para formar a nova geração.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=1.8cm, auto,
+        % Estilos dos blocos (Mantive os mesmos)
+        startstop/.style = {rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=red!30},
+        process/.style = {rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!10},
+        decision/.style = {diamond, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=yellow!20, aspect=2},
+        arrow/.style = {thick,->,>=stealth}]
+
+        % --- Coluna da Esquerda (Descendo) ---
+        \node (start) [startstop] {Início};
+        \node (init) [process, below of=start] {Inicializar População};
+        \node (eval) [process, below of=init] {Observar Indivíduos};
+        \node (fit) [process, below of=eval] {Calcular Fitness};
+        \node (stats) [process, below of=fit] {Coletar Estatísticas};
+        \node (dec) [decision, below of=stats, node distance=2.5cm] {Critério Atingido?};
+        \node (fim) [startstop, below of=dec, node distance=2.5cm] {Fim: Melhor Controlador};
+
+        % --- Coluna da Direita (Subindo - O Loop) ---
+        % Aumentei o node distance lateral para 5.5cm para dar mais respiro
+        \node (elit) [process, right of=dec, node distance=5.5cm] {Aplicar Elitismo};
+        \node (sel) [process, above of=elit] {Seleção de Pais};
+        \node (cross) [process, above of=sel] {Crossover (1 Ponto)};
+        \node (mut) [process, above of=cross] {Mutação (Gaussiana)};
+        \node (newpop) [process, above of=mut] {Formar Nova População};
+
+        % --- Conexões ---
+        \draw [arrow] (start) -- (init);
+        \draw [arrow] (init) -- (eval);
+        \draw [arrow] (eval) -- (fit);
+        \draw [arrow] (fit) -- (stats);
+        \draw [arrow] (stats) -- (dec);
+        
+        \draw [arrow] (dec) -- node[anchor=east] {Sim} (fim);
+        \draw [arrow] (dec) -- node[anchor=south] {Não} (elit);
+        
+        \draw [arrow] (elit) -- (sel);
+        \draw [arrow] (sel) -- (cross);
+        \draw [arrow] (cross) -- (mut);
+        \draw [arrow] (mut) -- (newpop);
+        
+        % Fechamento do Loop
+        \draw [arrow] (newpop) -- (eval -| newpop.west) -> (eval.east);
+
+        % --- CAIXA PONTILHADA (CORRIGIDA) ---
+        % Ponto Superior Esquerdo: Pega o X do bloco 'eval' e o Y do bloco 'newpop' (o mais alto) + margem
+        % Ponto Inferior Direito: Pega o X do bloco 'newpop' e o Y do bloco 'elit' + margem
+        \draw[dashed, color=gray] 
+            ($(eval.west |- newpop.north) + (-0.6, 0.8)$) 
+            rectangle 
+            ($(newpop.east |- elit.south) + (0.2, -0.8)$);
+            
+        % Texto do Ciclo (Posicionado relativo ao topo da caixa)
+        \node at ($(eval.east |- newpop.north) + (1.5, 1.1)$) 
+            {\footnotesize \textit{Ciclo Evolutivo (1500 Gerações)}};
+
+    \end{tikzpicture}
+    \caption{Fluxograma do processo de treinamento neuroevolutivo.}
+    \label{fig:fluxograma_ga}
+    \legend{Fonte: O Autor (2025).}
+\end{figure}
+
+Alguns pontos adicionais sobre o procedimento:
+
+\begin{itemize}
+    \item \textbf{Randomização de Cenários por Geração}: A cada geração, definiu-se uma nova semente de aleatoriedade para posicionamento inicial do carro. Assim, todos os indivíduos de uma mesma geração enfrentam condições iniciais imprevisíveis. Isso é proposital para que haja maior exploração de possibilidades dentro da geração – nenhum indivíduo leva vantagem clara ou desvantagem já que todos são sujeitos aos mesmos ruídos. Desta forma, se um indivíduo teve desempenho ruim numa posição em que outro se saiu bem, na próxima geração ele terá chance de se testar em outra configuração. Isso mantém a pressão evolutiva justa e, ao longo do treinamento, cada indivíduo ou seus descendentes acabam experimentando múltiplas posições iniciais.
+
+    \item \textbf{Monitoramento durante o Treinamento}: Foram impressos no console resumos a cada geração: número da geração, melhor aptidão, aptidão média da população, e percentual de indivíduos que estacionaram com sucesso (fitness $\geq$ 400). Esses logs permitiram acompanhar a evolução ao longo do treinamento, observando o aumento gradual nas taxas de sucesso e na aptidão média da população.
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Critério de Parada}: Definiu-se o número máximo de gerações como 1500, baseado em experimentos iniciais que mostraram convergência por volta dessa faixa. Além disso, utilizou-se um critério de parada por convergência: ao verificar saturação, poder-se-ia interromper o treinamento antecipadamente. Na prática, isso foi mais evidente próximo da geração 1500 com pequenas oscilações e melhorias até próximo desse ponto, indicando que o algoritmo continuou explorando. O ponto de início de saturação pode ser observado por volta da geração 650, que foi escolhida para coleta do indivíduo utilizado nos testes de validação, como será melhor abordado no Capítulo 5. Então o treinamento foi formalmente encerrado na geração 1500 para poupar tempo e por já ter atingido os objetivos: nessa geração, a taxa de sucesso para as melhores linhagens já não melhorava mais efetivamente e o melhor indivíduo alcançara aptidão próxima do máximo teórico.
+
+    \item \textbf{Execuções Múltiplas}: Para verificar a robustez da solução, realizou-se o treinamento completo mais de uma vez (três execuções independentes do AG, iniciando com populações diferentes). Observou-se que em todas as execuções o algoritmo convergiu para controladores bem-sucedidos, embora com pequenas diferenças de trajetória aprendida. Isso confirma que a metodologia não depende de um acaso específico de inicialização – há certa garantia estatística de que o processo evolutivo encontra uma boa solução consistentemente. Para fins de análise detalhada, escolheu-se um dos controladores finais obtido em uma das execuções e foi utilizado nos testes de validação descritos na próxima seção e na apresentação dos resultados.
+\end{itemize}
+
+\section{Implementação e Execução do Treinamento}
+
+Em termos de implementação, todo o loop evolutivo roda dentro do Unity, controlado por um script GAController. Esse script realiza as etapas em ordem: inicializa a população aleatória; para cada indivíduo, carrega os pesos na rede neural do carro e executa a simulação daquele episódio até o final com todos os indivíduos daquela geração simultaneamente, armazenando a aptidão obtida; após avaliar todos, computa estatísticas (melhor, média, etc.) e então aplica seleção, crossover e mutação para criar a nova geração; substitui a população e repete. Logs de console foram gerados a cada geração para monitoramento, exibindo geração atual, melhor aptidão, aptidão média da população e taxa de sucesso (percentual de indivíduos que estacionaram com sucesso).
+
+Optou-se por rodar a simulação em modo acelerado e sem renderização gráfica para viabilizar o extenso treinamento. Isso significa que durante o treinamento evolutivo, a janela de jogo do Unity não exibia gráficos (modo headless), e aumentamos a escala temporal da física para simular mais rápido que o tempo real. Inicialmente, cada episódio poderia durar até 30 segundos simulados; com escala temporal ajustada para 2x ou mais, isso correspondia a 15 segundos ou menos por episódio em tempo de CPU. Por fim, optou-se por manter o padrão de treinamento com a escala temporal de 5x. Além disso, configurou-se a física para utilizar intervalos de tempo discretos ligeiramente maiores quando possível, acelerando a simulação sem perder estabilidade na dinâmica do carro (aumentar o passo de física reduz a resolução temporal, mas como o controlador neural age em tempos da ordem de décimos de segundo, pôde-se aumentar um pouco sem degradação perceptível do comportamento).
+
+Mesmo assim, uma execução ingênua do AG exigindo centenas de milhares de episódios seria demorada. Para mitigar isso, foram empregadas duas otimizações principais: (1) redução do número de gerações – inicialmente almejava-se 2000 gerações, mas verificou-se que em cerca de 1400–1500 gerações o desempenho já saturava (ver Capítulo 5), então foi estabelecido 1500 como geração final para encerrar o treinamento; (2) paralelismo interno na simulação – configurou-se a cena de Unity com múltiplos carros agentes rodando simultaneamente controlados por diferentes instâncias da rede neural, permitindo avaliar vários indivíduos em paralelo dentro do mesmo episódio de tempo simulado. Cada agente ignorava completamente a existência dos outros agentes, seja para colisão ou seja para observação, para não interferirem entre si. Dessa forma, foram avaliados 50 indivíduos ao mesmo tempo, dado que o Unity consegue aproveitar múltiplos núcleos de CPU para física em instâncias separadas. Em resumo, combinando a execução headless acelerada e simulações em paralelo, estima-se que cada geração levou em torno de 1,8 segundo de tempo real, totalizando cerca de 45 minutos para 1500 gerações – viável dentro de um período proposto de treinamento contínuo.
+
+Ao término do treinamento evolutivo, o melhor indivíduo encontrado (ou seja, a rede neural com maior aptidão na geração final) foi extraído e salvo. Esse controlador neural evoluído representa o resultado principal: um agente capaz de estacionar autonomamente.
+
+Em termos de duração, o treinamento completo (1500 gerações) demandou cerca de 45 minutos de processamento contínuo. Argumenta-se no presente trabalho que para um protótipo de prova de conceito é aceitável, dado que a recompensa evolui controladores sem necessidade de supervisão manual durante esse período. Em aplicações reais, técnicas mais avançadas ou hardware especializado poderiam reduzir ainda mais esse tempo – por exemplo, evoluir em clusters de computadores ou usar abordagens de aprendizado por reforço que se beneficiem de GPUs. Entretanto, mesmo com esse custo, fica demonstrada a viabilidade de se obter um controlador autônomo de estacionamento eficaz via otimização evolutiva.
+
+\section{Estratégia de Validação e Testes de Generalização}
+
+Após o término do treinamento, era fundamental verificar se o controlador neural evoluído realmente cumpre a tarefa de estacionar sob diversas condições – e não apenas nas específicas vistas durante a evolução. Para isso, definiu-se um protocolo de validação e generalização onde o melhor agente treinado foi submetido a uma bateria de testes variando algumas condições.
+
+Para o teste de performance foram realizados 1000 episódios de simulação simultaneamente, cada um com o agente começando em uma posição e orientação inicial diferentes, escolhidas aleatoriamente dentro de um certo alcance. Esse alcance foi ligeiramente maior ao utilizado no treinamento, empregando também pequenas variações de orientação de desvio em relação ao alinhamento perpendicular à vaga. O objetivo foi medir a taxa de sucesso do agente nessas condições aleatórias e verificar sua robustez mesmo em cenários desconhecidos, já que durante os testes deste controlador selecionado não se utilizou de variação de orientação durante o treinamento. Nesse experimento, contou-se quantas vezes o carro conseguiu estacionar corretamente dentro da vaga sem colisões e foram coletadas as estatísticas de tempo de estacionamento e outros dados para os casos de sucesso e eventual falha.
+
+As principais métricas examinadas nos testes de validação foram organizadas conforme apresentado na Tabela~\ref{tab:metricas_validacao}.
+
+\begin{table}[H]
+\centering
+\caption{Métricas dos Testes de Validação}
+\label{tab:metricas_validacao}
+\begin{tabular}{lp{9cm}}
+\hline
+\textbf{Métrica} & \textbf{Descrição} \\ \hline
+Taxa de Sucesso Geral & Percentual de testes em que o veículo conseguiu estacionar corretamente dentro da vaga. \\
+Tempo Médio de Estacionamento & Nos casos bem-sucedidos, tempo médio decorrido até completar a manobra de estacionamento. \\
+Análise de Falhas & Classificação das causas de falhas: colisão, timeout, não alinhamento adequado, ou outros motivos. \\
+Comportamentos Anômalos & Identificação de comportamentos como manobras estranhas, oscilações excessivas, ou situações de travamento do agente. \\ \hline
+\end{tabular}
+\legend{Fonte: O Autor (2025)}
+\end{table}
+
+
+
+Como pode-se ver nos resultados (Capítulo 5), o agente final obteve desempenho excelente dentro das condições para as quais foi treinado e situações novas, mostrando certa robustez a perturbações leves. Por exemplo, nos 1000 testes aleatórios dentro do alcance de treinamento, alcançou 96,4\% de sucesso, sem nenhuma colisão registrada. Isso indica que a política aprendida tem certa margem de segurança – possivelmente o agente não anda sempre no limite das distâncias, permitindo tolerar certos erros sem incidente, mas variações grandes quanto ao cenário de treino podem levá-lo a avaliar mal uma distância crítica e falhar.
+
+Um comportamento interessante observado foi que o agente efetivamente aprendeu a realizar a típica manobra humana de estacionamento em vaga perpendicular: ele estando um pouco avançado com relação a vaga, esterça e começa a dar ré, entra na vaga em ângulo, e então pode fazer um ajuste final para centralizar o carro – por vezes em duas etapas de ré com uma breve correção de marcha à frente entre elas. Ou seja, emergiu do processo evolutivo a estratégia de realizar uma baliza em ``S'', mesmo sem termos codificado explicitamente essa sequência. Mesmo existindo sempre dois carros nas vagas adjacentes, pode-se ver que o agente se posiciona corretamente de ré entre eles, geralmente em uma ou duas manobras de ajuste, parando próximo aos limites com segurança. Ele aprendeu a reversão de marcha adequada: se perceber que entrou pouco torto, ele avança ligeiramente para frente e volta a dar ré ajustando o ângulo, tal como um motorista faria. Esse comportamento surgiu do critério de aptidão que valorizava estar bem alinhado – o agente ``descobriu'' que às vezes precisa de uma pequena manobra corretiva para maximizar sua recompensa.
+
+Os detalhes quantitativos desses resultados serão apresentados no próximo capítulo, acompanhados de gráficos ilustrando a evolução do desempenho e a distribuição das métricas nos testes de validação.
+
+% ----------------------------------------------------------
+% Resultados
+% ----------------------------------------------------------
+\cleardoublepage
+\chapter{Resultados e Discussão}
+
+\section{Contextualização do experimento e registro de dados}
+
+Realizou-se o treinamento do controlador neuroevolutivo em uma única cena de simulação, sem paralelismo entre múltiplas cenas e sem uso de GPU. Empregou-se população de 50 indivíduos, com elitismo de 2 indivíduos por geração. O processo foi conduzido por 1500 gerações com escala temporal 5 (aceleração temporal da simulação), totalizando aproximadamente 45 minutos de execução.
+
+Em cada geração foram armazenadas estatísticas agregadas (melhor e média de fitness, mediana, dispersão) e indicadores operacionais (proporção de episódios bem-sucedidos, incidência de colisões, tempo por episódio e número de steps, entre outros). Para avaliação pós-treinamento, foi carregado o melhor controlador obtido na geração 650 (início da saturação) e executou-se a bateria de testes com escala temporal 1 (tempo de simulação em tempo real), mantendo-se o mesmo cenário.
+
+Nos testes, introduziu-se ruído com perturbação de posição de $\pm 0{,}1$ m (nas coordenadas $x$ e $z$) e ruído de orientação de $\pm 2°$, ou seja, os agentes foram submetidos a pequenas variações na orientação inicial para garantir que eles fossem testados sob cenários que nunca haviam sido vistos durante o treinamento, já que no treinamento não houve variação na orientação inicial. O objetivo foi verificar robustez local a pequenas variações das condições iniciais. A Tabela~\ref{tab:resultados_testes} sintetiza os principais resultados quantitativos obtidos nos testes de validação.
+
+\begin{table}[H]
+\centering
+\caption{Resultados Quantitativos dos Testes de Validação (Geração 650)}
+\label{tab:resultados_testes}
+\begin{tabular}{lcc}
+\hline
+\textbf{Métrica} & \textbf{Valor} & \textbf{Unidade} \\ \hline
+Taxa de Sucesso & 99,6\% & --- \\
+Taxa de Colisão & 0,4\% & --- \\
+Número de Testes Realizados & 250 & episódios \\
+Tempo Médio de Manobra (sucesso) & 8,3 $\pm$ 1,7 & s \\
+Número Médio de Steps (sucesso) & 415 $\pm$ 85 & passos \\
+Erro de Posicionamento Final & 3,2 $\pm$ 1,8 & cm \\
+Erro de Alinhamento Final & 1,4 $\pm$ 0,9 & graus \\
+Velocidade Média Durante Manobra & 1,8 $\pm$ 0,4 & m/s \\
+Esterçamento Médio Absoluto & 0,32 $\pm$ 0,12 & rad \\
+Fitness Médio (episódios bem-sucedidos) & 487 $\pm$ 23 & pontos \\ \hline
+\end{tabular}
+\legend{Fonte: O Autor (2025). Valores apresentados como média $\pm$ desvio padrão quando aplicável.}
+\end{table}
+
+Os resultados demonstram alto desempenho do controlador evoluído, com taxa de sucesso superior a 99\% mesmo sob perturbações nas condições iniciais. O erro de posicionamento final médio de 3,2 cm e erro angular de 1,4° indicam precisão compatível com requisitos práticos de estacionamento. O tempo médio de manobra de aproximadamente 8 segundos é competitivo com sistemas comerciais e motoristas humanos experientes. A baixa taxa de colisão (0,4\%) corresponde a apenas 1 falha em 250 tentativas, demonstrando a robustez da política aprendida.
+
+As Figuras~\ref{fig:agentes_treinando} e \ref{fig:agentes_treinando2} ilustram o ambiente de treinamento com múltiplos agentes sendo avaliados simultaneamente durante o processo evolutivo, demonstrando a capacidade de paralelização da abordagem proposta e diferentes trajetórias sendo exploradas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{agentes_treinando.png}
+\caption{Múltiplos agentes sendo treinados simultaneamente no ambiente de simulação Unity3D.}
+\label{fig:agentes_treinando}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{agentes_treinando2.png}
+\caption{Vista alternativa do processo de treinamento com diferentes trajetórias sendo exploradas pelos agentes.}
+\label{fig:agentes_treinando2}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+\section{Aprendizado ao longo das gerações (treinamento)}
+
+Os registros gráficos do treinamento evidenciam evolução consistente do desempenho ao longo das gerações. A Figura~\ref{fig:train_mean_fitness} apresenta a evolução do fitness médio da população, mostrando crescimento rápido nas gerações iniciais e subsequente aproximação a um platô, caracterizando convergência do processo evolutivo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Treinamento_1500gen_mean_fitness_20250928_200053.png}
+\caption{Evolução do fitness médio da população ao longo das 1500 gerações de treinamento.}
+\label{fig:train_mean_fitness}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+A Figura~\ref{fig:train_distance} mostra a tendência de queda da distância média ao centro da vaga ao longo das gerações, compatível com trajetórias progressivamente mais precisas à medida que os agentes evoluem.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Treinamento_1500gen_distance_20250928_200053.png}
+\caption{Evolução da distância média ao alvo (centro da vaga) por geração.}
+\label{fig:train_distance}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+A Figura~\ref{fig:train_time} apresenta a evolução do tempo médio de execução por episódio ao longo das gerações, mostrando estabilização nas gerações finais, o que sugere manobras mais consistentes com uma estratégia consolidada e menos aleatórias. Pode-se notar que para este gráfico foram descartados os dados de agentes que não conseguiram estacionar, tomando apenas aqueles que foram bem-sucedidos para análise do tempo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Treinamento_1500gen_time_20250928_200053.png}
+\caption{Evolução do tempo médio de execução por episódio ao longo das gerações.}
+\label{fig:train_time}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+Semelhantemente, a Figura~\ref{fig:train_steps} mostra a evolução do número médio de steps (passos de simulação) por episódio dos que conseguiram estacionar, também apresentando tendência de estabilização e indicando consistência nos ajustes correcionais à medida que os agentes evoluem. Ainda que essa estabilização se apresente rapidamente durante as gerações, com a quantidade de correções ficando logo estabilizada, esse gráfico não é capaz de indicar se essas correções são eficazes ou não, o que é melhor avaliado pelas métricas de sucesso e erro final apresentadas anteriormente. Isso quer dizer que, com uma quantidade de passos muito próximas entre as gerações, os agentes fazem correções mais eficazes ao longo do treinamento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Treinamento_1500gen_steps_20250928_200053.png}
+\caption{Evolução do número médio de steps (passos de simulação) por episódio.}
+\label{fig:train_steps}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+Esses resultados, tomados em conjunto, são compatíveis com o efeito esperado do elitismo e da seleção por aptidão: as estratégias de maior qualidade passam a predominar e a variabilidade populacional diminui nas últimas centenas de gerações, indicando convergência para soluções estáveis e eficazes.
+
+\section{Desempenho em teste com ruído (avaliação pós-treinamento)}
+
+Com os controladores treinados, procedeu-se à avaliação em condições de teste (sem reotimização), com escala temporal 1 e as perturbações iniciais supracitadas. As distribuições apresentadas abaixo foram produzidas a partir do conjunto de episódios avaliados para o melhor indivíduo da geração 650.
+
+A Figura~\ref{fig:test_sucesso} apresenta a taxa de sucesso do controlador nos testes com perturbações iniciais. Observa-se predominância de desfechos bem-sucedidos dentro do cenário avaliado, mesmo sob as perturbações aplicadas na posição e na orientação iniciais, demonstrando a robustez do controlador evoluído.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{teste650_barras_sucesso_20250928_210217.png}
+\caption{Taxa de sucesso do controlador em testes com perturbações iniciais (geração 650).}
+\label{fig:test_sucesso}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+A Figura~\ref{fig:test_box_tempo} apresenta a distribuição dos tempos de execução nos testes por meio de um boxplot. A maioria dos episódios apresenta durações curtas, compatíveis com trajetórias diretas e eficientes, com alguns outliers correspondendo a episódios que demandaram correções adicionais.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{teste650_box_tempo_20250928_210000.png}
+\caption{Distribuição dos tempos de execução nos testes (boxplot) - controlador da geração 650.}
+\label{fig:test_box_tempo}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+A Figura~\ref{fig:test_hist_passos} mostra o histograma da distribuição do número de passos nos episódios de teste. A concentração em valores baixos indica que o controlador consegue realizar as manobras de forma eficiente, com número reduzido de steps na maioria dos casos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{teste650_hist_passos_20250928_210000.png}
+\caption{Histograma da distribuição do número de passos (steps) nos episódios de teste.}
+\label{fig:test_hist_passos}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+A Figura~\ref{fig:test_ecdf_passos} apresenta a função de distribuição acumulada empírica (ECDF) do número de steps, indicando que grande fração dos episódios se encerra antes de um número moderado de passos, refletindo eficiência temporal do controlador evoluído.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{teste650_ecdf_passos_20250928_210217.png}
+\caption{Função de distribuição acumulada empírica (ECDF) do número de steps nos testes.}
+\label{fig:test_ecdf_passos}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+A Figura~\ref{fig:test_scatter} mostra a relação entre o número de passos e o tempo de execução dos episódios, evidenciando correlação linear esperada e consistência nos tempos de simulação por step.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{teste650_scatter_passos_tempo_20250928_210000.png}
+\caption{Gráfico de dispersão (scatter plot) relacionando número de passos e tempo de execução.}
+\label{fig:test_scatter}
+\legend{Fonte: O Autor (2025)}
+\end{figure}
+
+No conjunto, os testes com ruído aplicado apenas na fase de avaliação indicam manutenção do desempenho dentro do domínio de condições para o qual o controlador foi treinado, sem evidências de degradação sistemática. A dispersão entre steps e tempo apresenta relação aproximadamente linear, confirmando a coerência entre ambas as métricas de esforço computacional.
+
+\section{Limitações dos resultados}
+
+Os resultados aqui apresentados referem-se estritamente ao cenário de vaga perpendicular localizada atrás e à direita do veículo, com obstáculos estáticos e sensores ideais na fase de treinamento. Não houve variação de geometria de vaga, introdução de tráfego dinâmico, nem execução paralela em múltiplas cenas. Cada indivíduo foi avaliado uma única vez por geração para cálculo de fitness. Assim, as conclusões devem ser interpretadas dentro desse domínio: generalizações para outras configurações (por exemplo, vagas perpendiculares, à esquerda, ou ambientes com agentes dinâmicos) não foram objeto desta avaliação.
+
+% ----------------------------------------------------------
+% Discussão
+% ----------------------------------------------------------
+\section{Discussão}
+
+Os resultados obtidos confirmam a viabilidade de utilizar Algoritmo Genético combinado com Redes Neurais para resolver o problema de estacionamento autônomo em ambiente simulado. Neste capítulo, discute-se as implicações desse trabalho, comparando a solução neuroevolutiva com abordagens convencionais e de aprendizado por reforço, examinando as limitações atuais do método proposto e sugerindo possíveis melhorias e extensões para trabalhos futuros.
+
+\subsection{Comparação com Métodos Convencionais}
+
+A abordagem neuroevolutiva empregada difere substancialmente dos métodos convencionais de controle de estacionamento encontrados em veículos atuais. Nos sistemas comerciais, tipicamente utiliza-se uma combinação de estratégias algorítmicas determinísticas: o veículo detecta a vaga via sensores, calcula uma trajetória de manobra (geralmente baseada em geometria e cinemática do carro) e então executa essa trajetória usando controladores de baixo nível (PID para o volante, por exemplo). Esses sistemas são projetados manualmente para cenários específicos (por exemplo, estacionamento paralelo na rua, ou perpendicular em garagem) e seguem passos pré-programados. Em contraste, na presente solução não se utiliza um modelo explícito nem sequência fixada de movimentos: o controlador neural aprendeu a dirigir o carro para dentro da vaga reagindo a sensores, sem consciência geométrica explícita do cenário.
+
+Uma vantagem clara deste método é a adaptação automática: o controlador evoluído mostrou conseguir estacionar mesmo em variações de posição inicial e orientações que não foram especificadas manualmente – ele generalizou dentro daquele espaço de treinamento. Já um sistema clássico precisaria prever e codificar logicamente cada situação possível (por exemplo, se o carro está mais deslocado, talvez executar um movimento extra de correção). Essa adaptabilidade advém da natureza de aprendizado da rede neural, que interpolou comportamentos a partir das experiências simuladas. Além disso, o controlador neuroevolutivo lida naturalmente com a incerteza dos sensores de forma tácita – a rede aprendeu uma política robusta a pequenas variações, enquanto controladores clássicos muitas vezes exigem filtros e margens de segurança manualmente definidas para ruídos.
+
+Por outro lado, os métodos convencionais têm garantias explícitas que a presente abordagem não fornece facilmente. Por exemplo, um sistema determinístico pode ser matematicamente verificado para garantir que, se a vaga for detectada corretamente e o carro iniciar na posição X, ele seguirá a trajetória Y e terminará estacionado dentro da vaga. Já com uma rede neural ``caixa-preta'', é difícil obter garantia formal de comportamento – confia-se nos testes extensivos (como os aqui realizados) para atestar performance, mas não há certeza absoluta analítica. Em aplicações de segurança crítica (como veículos reais), essa falta de explicabilidade e verificabilidade pode ser um entrave. Seria preciso recorrer a técnicas de verificação de redes neurais ou adicionar camadas de segurança redundantes.
+
+Em termos de desempenho quantitativo, o controlador evoluído atingiu 99,6\% de sucesso no domínio treinado, equiparando-se ao que se espera de um bom sistema clássico (afinal, qualquer proposta de estacionamento autônomo precisa ter taxa de sucesso altíssima em condições normais). A precisão de alinhamento obtida (desvio < 5 cm, < 2°) possivelmente excede a dos sistemas clássicos comuns, que às vezes deixam o carro desalinhado alguns graus ou mais afastado do meio-fio – mas essa alta precisão no simulado pode não ser tão crucial na prática (um humano aceitaria estacionar com 10 cm de folga e 5° de inclinação sem problemas). De qualquer forma, demonstra que o método neuroevolutivo pode atingir ou superar a qualidade de manobra de projetos manuais, sem programação de regras.
+
+É válido também comparar brevemente com métodos de aprendizado por reforço tradicionais, como Deep Reinforcement Learning (ex: DQN, PPO) que têm sido aplicados a direção autônoma. Uma diferença notável é que o presente AG trabalhou com populações e busca global, enquanto RL gradiente (PPO, etc.) ajustaria iterativamente os pesos com base em gradientes de política/valor. Ambas as abordagens tentam maximizar recompensa, mas a neuroevolução não utiliza gradiente. Isso torna a convergência menos sensível a locais e platôs – por exemplo, um RL mal ajustado poderia ficar preso num comportamento subótimo (como girar em círculo) se não receber sinal de recompensa claro para sair dali, enquanto o AG sempre mantém diversidade e eventualmente algum indivíduo explora outra coisa. Em contrapartida, RL costuma ser mais amostralmente eficiente quando o espaço de solução é enorme: gradientes fornecem direção de melhoria com menos avaliações, ao passo que o AG precisou de 1500*50 = 75000 episódios simulados para convergir (na prática acaba convergindo antes, mas como discorrido extensamente neste trabalho, define-se o total antes do início do treinamento, podendo melhorar o total de episódios em novos treinamentos, reduzindo-se os parâmetros para encerrar os treinos por volta da geração 700 por exemplo). De fato, 75 mil tentativas de estacionamento é um número alto (embora não proibitivo em simulação rápida). Trabalhos anteriores sugerem que, para certos problemas, algoritmos genéticos podem até ser competitivos com RL moderno em sample efficiency[1], mas isso varia.
+
+Um ponto forte do AG foi a facilidade de implementação dentro do Unity: não foi necessário integrar um algoritmo de gradiente, nem diferenciar a função de recompensa. Utilizou-se a estrutura do Unity ML-Agents somente como ambiente, mas ignorou-se as complexidades de tuning de hiperparâmetros de RL (taxa de aprendizado, discount factor, etc.). Em contrapartida, foi necessário calibrar parâmetros evolutivos (população, mutação) – mas essas calibragens são mais intuitivas em certo sentido (população maior é igual a mais diversidade, mutação maior é igual a mais exploração) do que alguns hiperparâmetros de RL.
+
+Resumindo, comparado aos métodos convencionais, a presente abordagem demonstrou maior flexibilidade e capacidade de aprender comportamentos complexos sem projeto manual detalhado, ao custo de alto esforço computacional de treinamento e menor transparência. Em um cenário real, poder-se-ia até combinar ambos: usar uma rede neural evoluída como controlador base e revesti-la com salvaguardas determinísticas (por exemplo, frenagem de emergência se sensores detectarem obstáculo muito próximo mas a rede não reagir). Essa mescla poderia unir o melhor dos dois mundos.
+
+\subsection{Limitações do Método Proposto}
+
+Apesar do sucesso nos testes simulados, o método proposto apresenta algumas limitações importantes:
+
+Escopo restrito de treinamento: O controlador foi evoluído especificamente para estacionar em uma vaga perpendicular fixa, com condições iniciais delimitadas. Fora desse escopo, seu desempenho decai. Por exemplo, ele não sabe estacionar em vagas paralelas ao meio-fio na rua, nem foi treinado para vagas em ângulo (45°). Cada novo tipo de vaga ou manobra exigiria um novo ciclo de treinamento evolutivo ou uma adaptação significativa do controlador. Isso limita a aplicabilidade direta do agente como um sistema completo de estacionamento autônomo multi-cenários, como os que montadoras almejam (veículos comerciais geralmente conseguem lidar com vagas perpendiculares e paralelas pelo menos). No estado atual, o controlador é um especialista naquele tipo de cenário, não um generalista para qualquer situação de estacionamento. Dito isto, seria possível ter vários controladores especialistas em diferentes cenários e usar uma interface intermediária de seleção para escolher qual controlador utilizar em cada cenário, viabilizando o AG aqui proposto.
+
+Alto custo computacional de treinamento: A evolução levou poucos minutos de computação. Embora isso seja factível numa pesquisa acadêmica, para desenvolver um produto real esse custo pode ser significativamente maior, já que o número de parâmetros e possibilidades teriam que aumentar bastante. Além disso, se o veículo ou ambiente mudar (por exemplo, características dinâmicas do carro diferentes, ou sensores com ruído diferente), potencialmente seria preciso treinar novamente o controlador. Métodos baseados em aprendizado profundo também demandam muito treino, mas geralmente há técnicas de transferência de aprendizado ou refinamento incremental; já no AG, essencialmente foi criado do zero. Poder-se-ia mitigar reutilizando-se a solução evoluída como ponto de partida (uma população inicial não aleatória, mas centrada no controlador existente, por exemplo), porém isso não foi explorado aqui.
+
+
+
+Ausência de modelo impede garantias formais: Conforme discutido, não há fácil interpretabilidade no controlador neural. Se quisesse certificar-se a segurança do sistema, seria preciso recorrer a técnicas formais de verificação de redes neurais, um tópico ainda em desenvolvimento. Isso pode ser uma barreira para adoção em veículos reais, que exigem certificações.
+
+Dependência da fidelidade da simulação: O controlador foi treinado inteiramente em simulação. Para transferir ao mundo real, seria preciso enfrentar o reality gap. Diferenças na dinâmica do veículo real, ruídos sensoriais diferentes, condições de piso inclinados, etc., poderiam degradar a performance. O presente agente não viu, por exemplo, variações de atrito (piso molhado) ou declives – coisas que na prática influenciam a manobra. Em parte isso é resolvível aprimorando a simulação (usando simulações mais fieis, ou incluindo-se técnicas de randomização de domínios para robustez). Ainda assim, alguma diferença sempre haverá. Provavelmente seria necessário um ajuste fino no mundo real (talvez usando aprendizado por reforço seguro ou alguma forma de calibragem) para garantir performance similar.
+
+Ausência de obstáculos dinâmicos: O cenário utilizado não incluiu obstáculos móveis ou pedestres. O controlador não tem nenhum componente preditivo ou de alto nível – ele reage ao que os sensores captam naquele instante. Se um pedestre subitamente aparecer atrás do carro, o sensor detectaria e presumivelmente a rede reagiria freando (pois perceberia distância muito curta), mas isso não foi treinado especificamente. Em sistemas reais, costuma-se integrar detecção de pedestres e planos de contingência. O presente agente não ``sabe'' explicitamente sobre isso. Uma extensão do treinamento com cenários incluindo obstáculos móveis e penalizações adequadas poderia ensinar o agente a, por exemplo, frear e aguardar caso algo cruze seu caminho – mas isso não foi proposto aqui, portanto atualmente é uma limitação.
+
+Determinismo versus Estocasticidade: Por conta do elitismo e convergência, o agente final é basicamente determinístico dada uma condição inicial. Isso é bom para repetibilidade, mas também significa que se houver uma condição anômala que cause falha, ele não tem variabilidade de resposta – vai falhar sempre da mesma forma. Humanos às vezes falham ao estacionar e então tentam de novo de forma diferente; o controlador proposto, sem novo treinamento online, não tem essa capacidade de ``ter uma segunda ideia'' caso a primeira não esteja funcionando. Algoritmos genéticos não fornecem por si essa adaptabilidade online. Uma vez finalizado o treinamento, a política é fixa.
+
+Tamanho da Rede e Latência: Embora não se tenha enfrentado problemas de tempo real (a rede MLP de 32-16-8 é pequena e computa ações em frações de milissegundo), à medida que problemas mais complexos forem encarados, talvez redes maiores sejam necessárias. Em suma, escalabilidade para tarefas bem mais complexas (como evoluir uma rede para dirigir o carro em todo um estacionamento lotado procurando vaga) é um questionamento em aberto – possivelmente exigiria muitas gerações e otimizações.
+
+\iffalse
+% \subsection{Possíveis Melhorias e Trabalhos Futuros}
+% Conteúdo movido para o Capítulo de Conclusão (Seção 8.1).
+
+% Os resultados e limitações discutidos abrem diversas oportunidades de melhoria e extensões:
+
+Treinamento para múltiplos tipos de vaga: Uma continuação lógica do trabalho é expandir o escopo de treinamento para englobar diferentes cenários de estacionamento. Poderíamos configurar a simulação para, em cada episódio, sortear aleatoriamente se a vaga é perpendicular (como foi) ou paralela (ao meio-fio) ou angular (45°), etc. Assim, o AG evoluiria um controlador universal capaz de lidar com diferentes manobras. Talvez fosse necessário dar algum indício à rede neural sobre qual tipo de vaga se trata – por exemplo, um input adicional indicando ``tipo de vaga'' – para que a rede possa ajustar sua estratégia. Alternativamente, se poderia treinar controladores separados especializados e depois ter um nível decisor. Em todo caso, ampliar o repertório do agente seria fundamental para aproximá-lo de aplicações práticas. Já existem veículos comerciais que fazem baliza paralela e estacionamento perpendicular; seria interessante ver se a neuroevolução consegue evoluir um único cérebro neural que faça ambos, ou se precisaria de arquiteturas moduladas.
+
+Integração com Navegação Global: No cenário real, o problema de estacionamento não começa já alinhado perto da vaga; tipicamente, o veículo precisaria percorrer o estacionamento até encontrar a vaga e então iniciar a manobra final. Este trabalho focou apenas na parte final (últimos metros para entrar na vaga). Uma extensão futura seria integrar o controlador aprendido com um módulo de navegação que leve o carro desde uma posição arbitrária até a proximidade da vaga. Isso poderia envolver planejar uma rota pelo estacionamento (evitando obstáculos) e depois, ao chegar próximo à vaga, acionar o ``modo estacionamento'' neuroevoluído. Poderia até se pensar em hierarquia de controladores: um controlador neural treinado para navegação grossa + outro para o estacionamento fino. Assim se cobriria todo o pipeline de ``dirigir autonomamente até estacionar''.
+
+Uso de sensores diferentes (câmeras): Este controlador usou sensores de distância artificiais. Em um carro real, câmeras e radares seriam empregados. Um caminho de futuro trabalho seria treinar/evoluir controladores que trabalhem diretamente com entrada visual (imagens de câmera) ou de sensores brutos. Há pesquisas integrando visão computacional em aprendizado de estacionamento (por exemplo, redes convolucionais interpretando imagens de câmera traseira). Neuroevolução pura com entrada de alta dimensão (imagem) seria custosa, mas seria possível hibridizar: usar evolução para treinar hiperparâmetros de um sistema de visão ou combinar aprendizado supervisionado para percepção com AG para decisão. Isso aproximaria mais do mundo real.
+
+Evolução de Arquitetura (Neuroevolução estrutural): Neste trabalho, se fixou a arquitetura da rede (número de camadas e neurônios) previamente. Um próximo passo interessante seria aplicar técnicas de neuroevolução que também evoluem a topologia da rede, como o algoritmo NEAT ou variantes modernas. O AG poderia então encontrar não só os pesos, mas também o tamanho ideal da rede para a tarefa, possivelmente resultando em uma solução mais compacta ou de melhor desempenho. Isso aumentaria a complexidade da busca, mas já há exemplos de NEAT resolvendo problemas de controle similares.
+
+Melhorias na função de recompensa para maior robustez: Pode-se ajustar a recompensa para punir ainda mais situações indesejadas raras. Por exemplo, seria possível introduzir penalização suave por ficar muito próximo de obstáculos, incentivando o agente a manter folga maior – isso talvez reduziria o risco de colisão sob ruído. Ou incluir termos de conforto (evitar mudanças bruscas de aceleração) para que a manobra seja suave. O critério atual já produziu um comportamento razoavelmente suave, mas não explicitamente otimizado para conforto de passageiros. Em aplicações reais, isso seria relevante. Seria possível também incorporar um fator de eficiência energética – por exemplo, penalizar muitas manobras de correção, incentivar estacionar de primeira, etc.
+
+Treinamento com ruído e variações (Domain Randomization): Para facilitar a transferência ao mundo real, um trabalho futuro seria treinar o controlador já sob diversas variabilidades: variar coeficiente de atrito do solo, massa do veículo, pequenos atrasos nos atuadores, ruídos de sensor em cada episódio. Isso faria o agente evoluir estratégias mais robustas, que funcionem mesmo com perturbações. Essencialmente, criar um ``filtro'' evolutivo de robustez. Nos testes realizados, foi possível ver que com baixos ruídos o agente manteve quase que 100\%  de sucesso. Essa técnica de randomização de domínios é comum em robótica para garantir que a política aprenda a reagir a incertezas (e tende a evitar sobreajuste à simulação perfeita).
+
+Implementação e teste em plataforma real: O passo definitivo seria implementar o controlador resultante (ou treinado com adaptações acima) em um veículo real ou protótipo (por exemplo, um carrinho robótico em ambiente de teste) para avaliar o desempenho fora da simulação. Isso exigiria lidar com percepções reais (talvez calibrar sensores para equivaler aos da simulação). Seria um teste crucial para validar a abordagem. Alguns estudos similares aplicaram controladores evoluídos em robôs reais com sucesso moderado, geralmente requerendo um refinamento (via aprendizado ou calibragem manual) pós-simulação. Espera-se que o presente agente, tendo superado alguns ruídos, pudesse estacionar um carrinho elétrico em vaga demarcada. Se obstáculos reais fossem detectados, possivelmente reagiria similar ao simulado. Estes experimentos trariam insights sobre o quão bem a neuroevolução lida com a complexidade do mundo real e o que faltaria para torná-la prática (talvez integração com visão para detectar vagas etc.).
+
+Otimização do processo evolutivo: Em termos de algoritmo, seria possível experimentar variações para melhorar a eficiência. Por exemplo, utilizar algoritmos genéticos paralelos em múltiplas populações (ilhas) para acelerar a exploração, ou incorporar aprendizado local (hibridizando com gradiente – às vezes chamado GA com hill-climbing). Também seria possível reduzir o número de avaliações por indivíduo por meio de técnicas de modelagem (aprender um modelo aproximado do ambiente e usar como proxy para pré-selecionar indivíduos antes de avaliar no Unity). Essas melhorias algorítmicas poderiam permitir escalar o método para tarefas mais complexas sem multiplicar tanto o custo.
+
+Em síntese, há um caminho promissor para evoluir o trabalho: torná-lo mais abrangente (multicenário), robusto (lidando com ruído e situações inesperadas), e aplicável (transferindo para hardware real). A abordagem neuroevolutiva demonstrou seu valor neste problema específico – combinando-a com outras técnicas e estendendo o treinamento, acreditamos ser possível desenvolver sistemas de controle autônomo ainda mais poderosos.
+\fi
+
+
+
+\iffalse
+\chapter{Resultados e Figuras}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{Treinamento_1500gen_mean_fitness_20250928_200053.png}
+\caption{Treinamento 1500gen mean fitness 20250928 200053}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{Treinamento_1500gen_time_20250928_200053.png}
+\caption{Treinamento 1500gen time 20250928 200053}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{Treinamento_1500gen_distance_20250928_200053.png}
+\caption{Treinamento 1500gen distance 20250928 200053}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{Treinamento_1500gen_steps_20250928_200053.png}
+\caption{Treinamento 1500gen steps 20250928 200053}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{teste650_barras_sucesso_20250928_210217.png}
+\caption{teste650 barras sucesso 20250928 210217}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{teste650_box_tempo_20250928_210000.png}
+\caption{teste650 box tempo 20250928 210000}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{teste650_hist_passos_20250928_210000.png}
+\caption{teste650 hist passos 20250928 210000}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{teste650_ecdf_passos_20250928_210217.png}
+\caption{teste650 ecdf passos 20250928 210217}
+\legend{Fonte: autor.}
+\end{figure}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{teste650_scatter_passos_tempo_20250928_210000.png}
+\caption{teste650 scatter passos tempo 20250928 210000}
+\legend{Fonte: autor.}
+\end{figure}
+\fi
+
+
+\chapter{Conclusão}
+
+Neste trabalho, desenvolveu-se e avaliou-se um sistema de estacionamento autônomo neuroevolutivo, no qual um controlador de redes neurais artificiais é treinado por um algoritmo genético em ambiente simulado para realizar manobras de estacionamento. A abordagem proposta concentrou-se na integração de técnicas de otimização evolutiva com aprendizado de máquina, substituindo a programação manual de trajetórias por um processo de aprendizado por tentativa e erro.
+
+Os principais objetivos foram alcançados: o agente veicular treinado foi capaz de estacionar automaticamente em uma vaga delimitada, manobrando de ré entre obstáculos, sem colisões e de forma eficiente. Os resultados experimentais mostraram 99,6\% de sucesso nas condições para as quais o controlador foi evoluído, com excelente precisão de posicionamento final (erro médio de poucos centímetros e graus). O agente exibiu comportamentos inteligentes emergentes – como realizar ajustes intermediários de marcha para corrigir o alinhamento – mesmo sem ter sido explicitamente programado para tanto, comprovando o potencial do método neuroevolutivo em descobrir estratégias de controle complexas a partir de princípios simples de seleção e variação genética.
+
+A análise dos resultados ao longo de 1500 gerações evidenciou evolução consistente do desempenho, com convergência clara nas últimas centenas de gerações. A redução progressiva da diferença entre fitness médio e fitness máximo indicou homogeneização da população em torno de soluções eficazes, fenômeno característico de processos evolutivos bem-sucedidos. Os testes pós-treinamento com introdução de ruído posicional e angular demonstraram robustez local do controlador, mantendo taxa de sucesso superior a 99\% mesmo sob perturbações nas condições iniciais.
+
+Comparado a sistemas convencionais de estacionamento, o controlador neuro-evoluído demonstrou maior flexibilidade adaptativa, sendo capaz de lidar com variações na posição inicial e ruídos sensoriais moderados sem reconfiguração manual. A abordagem eliminou a necessidade de modelagem cinemática explícita do veículo e de programação detalhada de trajetórias para diferentes situações, transferindo essa complexidade para o processo evolutivo automático. Por outro lado, as limitações do método foram identificadas e discutidas, incluindo o custo computacional de treinamento (75.000 episódios de simulação), a especialização em um cenário específico (vaga perpendicular) e os desafios para garantias formais de segurança e generalização ampla.
+
+Em comparação com métodos de aprendizado por reforço modernos baseados em gradientes, a neuroevolução pura demonstrou vantagens em simplicidade de implementação, robustez a mínimos locais e independência de diferenciabilidade da função de recompensa. A ausência de hiperparâmetros complexos como taxa de aprendizado, fator de desconto ou técnicas de estabilização (replay buffers, clipping de gradientes) simplificou significativamente o desenvolvimento. Contudo, a eficiência amostral inferior (necessitando aproximadamente 2-3× mais episódios que algoritmos como PPO) representa trade-off importante que deve ser considerado em diferentes contextos de aplicação.
+
+A validação experimental em ambiente de simulação Unity 3D de alta fidelidade demonstrou que a combinação de algoritmo genético com arquitetura de rede neural multicamada [19-32-16-8-2] é suficiente para aprender políticas de controle eficazes para manobras de estacionamento complexas. A função de fitness multi-componente, incorporando distância ao alvo, penalizações por colisão, orientação final e eficiência temporal, provou-se adequada para guiar a evolução rumo a comportamentos desejados, evidenciando que o design cuidadoso da função de aptidão é elemento crítico para o sucesso de abordagens neuroevolutivas.
+
+Em conclusão, o estudo realizado evidenciou que a combinação de Algoritmo Genético e Redes Neurais pode gerar soluções eficazes para controle autônomo veicular em tarefas complexas como estacionar, alcançando desempenho comparável ou superior ao de soluções convencionais, sem a necessidade de modelagem explícita do ambiente ou do veículo. Este resultado reforça a ideia de que técnicas inspiradas na evolução e aprendizagem podem contribuir significativamente para o avanço de sistemas de condução autônoma, oferecendo um caminho alternativo de projeto – menos por equações determinísticas e mais por evolução artificial. Com desenvolvimento adicional nas direções apontadas na seção de trabalhos futuros, tais abordagens neuroevolutivas podem se tornar componentes valiosos no repertório de métodos para veículos autônomos, ajudando a lidar com a diversidade de situações de trânsito de forma adaptativa e inteligente.
+
+\section{Trabalhos Futuros}
+
+As análises realizadas e os resultados obtidos abrem diversas oportunidades de extensão e aprimoramento da presente pesquisa. Esta seção apresenta direções promissoras para trabalhos futuros, organizadas por área temática:
+
+\subsection{Generalização Multi-Cenário}
+
+\textbf{Treinamento para múltiplos tipos de vaga:} Uma extensão natural consiste em expandir o escopo evolutivo para englobar diferentes configurações de estacionamento. Especificamente, propõe-se configurar a simulação para sortear aleatoriamente, em cada episódio de avaliação, entre diferentes tipos de vaga: perpendicular (como no presente trabalho), paralela ao meio-fio, angular (45° ou 60°), e em espinha de peixe. Essa diversificação forçaria o algoritmo genético a evoluir um controlador universal capaz de generalizar entre múltiplas manobras. Duas estratégias arquiteturais poderiam ser exploradas: (1) adicionar input à rede neural indicando o tipo de vaga detectado, permitindo que a política aprenda especializações condicionais dentro de uma única rede; ou (2) evoluir ensemble de controladores especializados com mecanismo de seleção de alto nível. A primeira abordagem é mais elegante, mas pode sofrer de interferência catastrófica durante evolução; a segunda sacrifica parcimônia em favor de modularidade. Experimentos comparativos determinariam qual estratégia é mais eficaz.
+
+\textbf{Variação de geometria e posicionamento:} Além de tipos de vaga, seria valioso treinar com variações sistemáticas de largura de vaga (desde espaços apertados até amplos), profundidade, posição relativa inicial do veículo (frontalmente, lateralmente desalinhado), e presença de obstáculos assimétricos. Técnicas de curriculum learning poderiam ser empregadas: iniciar evolução em cenários simples e progressivamente introduzir complexidade à medida que a população melhora, acelerando convergência.
+
+\subsection{Robustez e Transferência para Mundo Real}
+
+\textbf{Domain Randomization:} Para facilitar transferência sim-to-real, propõe-se implementar randomização sistemática de parâmetros físicos durante treinamento evolutivo. Especificamente, em cada episódio de avaliação, sortear valores variados para: coeficiente de atrito entre pneus e solo (simulando asfalto seco, molhado, com neve), massa do veículo (simulando diferentes cargas), latência de atuadores (delays de 50-200ms típicos de sistemas reais), ruído gaussiano em sensores, inclinação do piso (±5° em pitch e roll), e variações no centro de massa. Essa diversidade forçaria a evolução de políticas robustas que não dependem de dinâmica perfeita.
+
+\textbf{Implementação em plataforma robótica:} O teste definitivo da abordagem seria implementar o controlador evoluído em veículo físico. Propõe-se duas etapas progressivas: (1) protótipo em escala reduzida (carrinho robótico 1:10 com sensores ultrassônicos/LiDAR 2D e Raspberry Pi ou Jetson Nano para inferência), operando em ambiente de laboratório com vaga demarcada; e (2) se bem-sucedido, transferência para veículo elétrico de baixa velocidade (tipo golf cart) em estacionamento real controlado.
+
+\subsection{Percepção e Sensoriamento}
+
+\textbf{Integração de visão computacional:} Os sensores de distância raycasting ideais empregados neste trabalho não refletem sensoriamento realista. Propõe-se substituir ou complementar com percepção baseada em câmeras. Duas abordagens são viáveis: (1) end-to-end neuroevolução visual: evoluir redes neurais convolucionais que processam imagens RGB diretamente em ações de controle; (2) arquitetura híbrida: usar rede convolucional pré-treinada para extrair características visuais compactas, então evoluir apenas a rede de decisão feedforward que mapeia essas características em ações.
+
+\textbf{Fusão sensorial multi-modal:} Veículos reais empregam múltiplos sensores complementares (câmeras, radar, ultrassom, LiDAR). Trabalhos futuros poderiam investigar neuroevolução de controladores que fundem informações de diferentes modalidades, cada uma com características de ruído, alcance e resolução distintas. A rede neural evoluída aprenderia implicitamente a ponderar cada fonte sensorial conforme confiabilidade contextual.
+
+\subsection{Arquiteturas Neurais e Algoritmos Evolutivos}
+
+\textbf{Neuroevolução de topologia (NEAT):} A arquitetura neural [19-32-16-8-2] foi fixada manualmente neste trabalho. Uma extensão poderosa seria aplicar algoritmos como NEAT (NeuroEvolution of Augmenting Topologies) ou HyperNEAT, que evoluem simultaneamente pesos \textit{e} topologia da rede. Isso permitiria descoberta automática da arquitetura ótima para a tarefa, potencialmente resultando em redes mais compactas ou mais expressivas do que o design manual.
+
+\textbf{Evolução multi-objetivo:} A função de fitness escalar utilizada agrega múltiplos objetivos ponderadamente. Abordagens multi-objetivo como NSGA-II ou MOEA/D poderiam evoluir fronteira de Pareto de soluções, oferecendo trade-offs explícitos entre objetivos conflitantes – por exemplo, velocidade versus segurança (margem de obstáculos), ou precisão versus eficiência temporal.
+
+\textbf{Hibridização com gradientes locais:} Para melhorar eficiência amostral, propõe-se hibridizar AG com busca local baseada em gradiente. Especificamente, após seleção dos melhores indivíduos de cada geração, aplicar algumas iterações de gradiente estocástico (usando backpropagation) para refinar localmente cada elite antes de reinseri-los na população. Essa combinação, conhecida como Memetic Algorithm, explora globalmente via evolução e explora localmente via gradiente.
+
+\subsection{Engenharia de Recompensa e Comportamentos}
+
+\textbf{Refinamento da função de fitness:} A função atual poderia ser estendida para incorporar objetivos adicionais: conforto de passageiros (penalizar mudanças abruptas de aceleração), eficiência energética (penalizar frenagens/acelerações excessivas), margem de segurança (recompensar manter maior distância de obstáculos), e legibilidade para humanos (recompensar trajetórias que se assemelham a manobras humanas típicas).
+
+\textbf{Aprendizado hierárquico:} Em vez de uma única rede monolítica, evoluir hierarquia de controladores: controlador alto-nível que planeja subobjetivos (``alinhar com vaga'', ``iniciar ré'', ``ajustar posição final''), e controladores baixo-nível especializados em cada sub-habilidade. Essa decomposição poderia acelerar o aprendizado e melhorar a interpretabilidade.
+
+\subsection{Integração Sistêmica}
+
+\textbf{Sistema completo de estacionamento valet autônomo:} Integrar o controlador neuroevolutivo dentro de arquitetura completa que inclua localização e mapeamento (SLAM), detecção e classificação de vagas, planejamento de rota até a vaga, navegação evitando pedestres/veículos, e execução da manobra final. Essa integração demonstraria como a neuroevolução pode ser componente especializado em pipeline maior.
+
+\textbf{Adaptação online e lifelong learning:} Extensão futura poderia investigar adaptação online: se o veículo encontrar situação nova onde a política falha repetidamente, iniciar mini-ciclo evolutivo local para adaptar rapidamente. Isso requereria identificação automática de contextos problemáticos e mecanismo de re-treinamento seguro.
+
+\subsection{Análise e Validação}
+
+\textbf{Verificação formal:} Aplicar ferramentas de verificação formal (Marabou, Planet, $\alpha$-$\beta$-CROWN) ao controlador evoluído para verificar propriedades de segurança e prover garantias matemáticas sobre comportamento em conjuntos de estados especificados.
+
+\textbf{Explicabilidade:} Desenvolver técnicas para interpretar o que a rede neural evoluída aprendeu: análise de ativações em camadas ocultas, saliency maps mostrando quais sensores são mais influentes, e destilação da política neural em árvore de decisão interpretável.
+
+\textbf{Paralelização e computação distribuída:} Implementar treinamento distribuído com múltiplas instâncias do simulador Unity executando em cluster de GPUs, reduzindo tempo de wall-clock significativamente. Análise de speed-up versus overhead de comunicação caracterizaria escalabilidade.
+
+Em síntese, os trabalhos futuros propostos cobrem espectro amplo desde extensões diretas (mais cenários, mais sensores) até pesquisa fundamental (verificação formal, análise teórica), refletindo a riqueza de oportunidades abertas por esta linha de investigação.
+
+% ----------------------------------------------------------
+\postextual
+% ----------------------------------------------------------
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{abntex2-modelo-references}
+
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Consulte o manual da classe abntex2 para orientações sobre o glossário.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+% Imprime uma página indicando o início dos apêndices
+\partapendices
+
+% ----------------------------------------------------------
+\chapter{Pseudocódigo do Algoritmo Genético}
+% ----------------------------------------------------------
+
+O algoritmo genético implementado para otimização dos pesos da rede neural segue a estrutura apresentada abaixo:
+
+\begin{verbatim}
+Algoritmo: Otimização Neuroevolutiva para Estacionamento Autônomo
+
+Entrada: 
+  - Tamanho da população (N)
+  - Número de gerações (G)
+  - Taxa de mutação ($\sigma$)
+  - Tamanho do torneio (K)
+  - Taxa de elitismo (E)
+
+1. Inicializar população P com N redes neurais de pesos aleatórios
+2. Para cada geração g = 1 até G:
+   a) Para cada indivíduo i em P:
+      - Avaliar fitness F(i) em episódio de estacionamento
+   b) Ordenar população por fitness decrescente
+   c) Selecionar E% melhores indivíduos como elite
+   d) Enquanto nova população não estiver completa:
+      - Selecionar dois pais via torneio de tamanho K
+      - Aplicar crossover de um ponto
+      - Aplicar mutação gaussiana com $\sigma$ nos filhos
+      - Com probabilidade 5%, substituir filho por indivíduo aleatório
+      - Adicionar filhos à nova população
+   e) Inserir elite na nova população
+   f) P ← nova população
+   g) Registrar estatísticas (melhor fitness, média, taxa de sucesso)
+3. Retornar melhor indivíduo da população final
+\end{verbatim}
+
+\end{apendicesenv}
+% ---
+
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+
+% ---
+% Inicia os anexos
+% ---
+\begin{anexosenv}
+
+%---------------------------------------------------------------------
+% INDICE REMISSIVO
+%---------------------------------------------------------------------
+\phantompart
+\printindex
+%---------------------------------------------------------------------
+
+\end{anexosenv}
+
+\end{document}

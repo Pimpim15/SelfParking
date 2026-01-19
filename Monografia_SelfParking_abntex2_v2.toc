@@ -1,0 +1,95 @@
+\changetocdepth {4}
+\babel@toc {brazil}{}\relax 
+\babel@toc {brazil}{}\relax 
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{27}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Objetivos}{28}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Objetivo Geral}{28}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Objetivos Específicos}{29}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}Organização do Trabalho}{29}{section.1.2}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Trabalhos Relacionados}}{33}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Abordagens Clássicas de Controle}{33}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Otimização Evolutiva para Estacionamento}{33}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Redes Neurais e Aprendizado de Máquina}{34}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Controle Preditivo e Rastreamento de Trajetória}{34}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Sistemas de Localização e Mapeamento}{34}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Aprendizado por Reforço para Estacionamento}{35}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Revisões e Sistemas Integrados}{35}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Abordagens Alternativas e Fundamentos Teóricos}{35}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Análise Comparativa com a Solução Proposta}{36}{section.2.9}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Referencial Teórico}}{39}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Controle de Veículos Autônomos}{39}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Controle Automatizado versus Controle Autônomo}{39}{subsection.3.1.1}%
+\contentsline {section}{\numberline {3.2}Redes Neurais Artificiais}{40}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Fundamentos de Redes Neurais}{40}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Perceptron Multicamadas e Aprendizado Supervisionado}{41}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Algoritmos Genéticos e Neuroevolução}{42}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Fundamentos de Algoritmos Genéticos}{42}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Neuroevolução: Integração de Algoritmo Genético e Rede Neural}{44}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Plataformas de Simulação e Modelagem de Dinâmica Veicular}{46}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Unity3D: Engine de Simulação para Veículos Autônomos}{46}{subsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.1.1}Arquitetura e Componentes Principais}{46}{subsubsection.3.4.1.1}%
+\contentsline {subsubsection}{\numberline {3.4.1.2}Motor de Física e Integração Temporal}{46}{subsubsection.3.4.1.2}%
+\contentsline {subsubsection}{\numberline {3.4.1.3}Raycasting e Sensoriamento Virtual}{47}{subsubsection.3.4.1.3}%
+\contentsline {subsubsection}{\numberline {3.4.1.4}Controle de Escala Temporal}{47}{subsubsection.3.4.1.4}%
+\contentsline {subsubsection}{\numberline {3.4.1.5}Integração com C\# e ML-Agents}{47}{subsubsection.3.4.1.5}%
+\contentsline {subsection}{\numberline {3.4.2}Fundamentos de Dinâmica e Cinemática Veicular}{48}{subsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.1}Modelo Cinemático de Bicicleta (Bicycle Model)}{48}{subsubsection.3.4.2.1}%
+\contentsline {subsubsection}{\numberline {3.4.2.2}Geometria de Ackermann}{49}{subsubsection.3.4.2.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.3}Dinâmica de Arrasto e Frenagem}{49}{subsubsection.3.4.2.3}%
+\contentsline {subsubsection}{\numberline {3.4.2.4}Dinâmica de Esterçamento}{50}{subsubsection.3.4.2.4}%
+\contentsline {subsubsection}{\numberline {3.4.2.5}Parâmetros Típicos de Veículos de Passeio}{50}{subsubsection.3.4.2.5}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Metodologia}}{53}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Ambiente de Simulação}{53}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Modelo Cinemático do Veículo}{54}{subsection.4.1.1}%
+\contentsline {section}{\numberline {4.2}Arquitetura do Sistema de Estacionamento Autônomo}{56}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Agente (Veículo) e Sensores}{56}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Controlador Neural (Rede MLP)}{58}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Configuração do Algoritmo Genético}{60}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Função de Recompensa e Métricas de Avaliação}{61}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Configuração Completa da Função de Recompensa}{65}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}Procedimento de Treinamento e Critérios de Parada}{65}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Implementação e Execução do Treinamento}{67}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Estratégia de Validação e Testes de Generalização}{69}{section.4.6}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Resultados e Discussão}}{71}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Contextualização do experimento e registro de dados}{71}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Aprendizado ao longo das gerações (treinamento)}{73}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Desempenho em teste com ruído (avaliação pós-treinamento)}{76}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Limitações dos resultados}{80}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Discussão}{80}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Comparação com Métodos Convencionais}{81}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Limitações do Método Proposto}{83}{subsection.5.5.2}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{Conclusão}}{85}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Trabalhos Futuros}{86}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Generalização Multi-Cenário}{86}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Robustez e Transferência para Mundo Real}{87}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Percepção e Sensoriamento}{87}{subsection.6.1.3}%
+\contentsline {subsection}{\numberline {6.1.4}Arquiteturas Neurais e Algoritmos Evolutivos}{88}{subsection.6.1.4}%
+\contentsline {subsection}{\numberline {6.1.5}Engenharia de Recompensa e Comportamentos}{88}{subsection.6.1.5}%
+\contentsline {subsection}{\numberline {6.1.6}Integração Sistêmica}{89}{subsection.6.1.6}%
+\contentsline {subsection}{\numberline {6.1.7}Análise e Validação}{89}{subsection.6.1.7}%
+\vspace {\cftbeforechapterskip }
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {chapter}{\MakeTextUppercase []{Refer\^encias}}{91}{section*.22}%
+\renewcommand *{\cftappendixname }{AP\^ENDICE \space }
+\setlength {\cftpartindent }{\cftlastnumwidth } \setlength {\cftpartnumwidth }{2em}
+\cftinsert {A}
+\contentsline {part}{\uppercase {Ap\^endices}}{95}{section*.23}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\cftinsert {A}
+\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Pseudocódigo do Algoritmo Genético}}{97}{appendix.A}%
+\cftinsert {AAA}
+\renewcommand *{\cftappendixname }{ANEXO \space }
+\vspace {\cftbeforechapterskip }
