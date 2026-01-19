@@ -8,7 +8,7 @@ using UnityEngine;
 public class CarAgent : MonoBehaviour
 {
     /* ===================== parâmetros gerais ===================== */
-    public NeuralNetwork Net;           // atribuída pelo GAController
+    public AccordNeuralNetwork Net;           // atribuída pelo GAController
     public GameObject Target;            // vaga de estacionamento
     public LayerMask ObstacleMask;      // defina “Obstacle” no Inspector
     private Renderer agentRenderer;
@@ -211,7 +211,7 @@ public class CarAgent : MonoBehaviour
     }
 
     // Novo Init com identidade + opção de registrar trajetória
-    public void Init(NeuralNetwork net, GameObject tgt, LayerMask mask, int generation, int agentId, bool recordTraj = false, int trajMaxSteps = 600)
+    public void Init(AccordNeuralNetwork net, GameObject tgt, LayerMask mask, int generation, int agentId, bool recordTraj = false, int trajMaxSteps = 600)
     {
         Net = net;
         Target = tgt;

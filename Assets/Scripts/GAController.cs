@@ -200,12 +200,12 @@ public class GAController : MonoBehaviour
 
         for (int i = 0; i < popSize; i++)
         {
-            var nn = new NeuralNetwork(19, hidden.ToList(), 2);
+            var nn = new AccordNeuralNetwork(19, hidden.ToList(), 2);
             population.Add(SpawnCar(nn));
         }
     }
 
-    CarAgent SpawnCar(NeuralNetwork nn)
+    CarAgent SpawnCar(AccordNeuralNetwork nn)
     {
         var go = Instantiate(carPrefab, RandomSpawn(), evaluateOnStart ? Quaternion.Euler(0f, UnityEngine.Random.Range(-testNoiseRot, testNoiseRot), 0f) : Quaternion.identity);
         var agent = go.AddComponent<CarAgent>();
@@ -228,7 +228,7 @@ public class GAController : MonoBehaviour
         // elitismo efetivo (limitado a uma fração para evitar a perda rápida de diversidade)
         int effectiveElite = Mathf.Clamp(elite, 1, Mathf.Max(1, popSize / 4));
         for (int i = 0; i < effectiveElite; i++)
-            nextGen.Add(SpawnCar(NeuralNetwork.Copy(population[i].Net)));
+            nextGen.Add(SpawnCar(AccordNeuralNetwork.Copy(population[i].Net)));
 
         // estatísticas de fitness
         var fits = population.Select(a => a.Fitness).ToArray();
@@ -253,7 +253,7 @@ public class GAController : MonoBehaviour
         }
 
         // seleção por torneio
-        NeuralNetwork TournamentSelect(int k)
+        AccordNeuralNetwork TournamentSelect(int k)
         {
             CarAgent best = null;
             for (int i = 0; i < k; i++)
@@ -269,14 +269,14 @@ public class GAController : MonoBehaviour
             // imigrante aleatório para manter diversidade
             if (UnityEngine.Random.value < immigrantRate)
             {
-                var nnRand = new NeuralNetwork(19, hidden.ToList(), 2);
+                var nnRand = new AccordNeuralNetwork(19, hidden.ToList(), 2);
                 nextGen.Add(SpawnCar(nnRand));
                 continue;
             }
 
             var parentA = TournamentSelect(tournamentK);
             var parentB = TournamentSelect(tournamentK);
-            var child = NeuralNetwork.Crossover(parentA, parentB);
+            var child = AccordNeuralNetwork.Crossover(parentA, parentB);
             child.Mutate(mutationRate, mutationStd);
             nextGen.Add(SpawnCar(child));
         }
@@ -527,20 +527,20 @@ public class GAController : MonoBehaviour
     // --------- Avaliar rede salva (opcional para seus testes) ---------
     public void EvaluateSavedNetwork(string jsonPath, int trials = 5)
     {
-        var nn = NeuralNetwork.LoadFromJson(jsonPath);
+        var nn = AccordNeuralNetwork.LoadFromJson(jsonPath);
         if (nn == null)
         {
             Debug.LogError($"Falha ao carregar NN: {jsonPath}");
             return;
         }
 
-        // limpa a população atual, spawna “trials” agentes só para avaliação (sem evolução)
+        // limpa a população atual, spawna "trials" agentes só para avaliação (sem evolução)
         foreach (var a in population) Destroy(a.gameObject);
         population.Clear();
         agentSerial = 0;
 
         for (int i = 0; i < trials; i++)
-            population.Add(SpawnCar(NeuralNetwork.Copy(nn)));
+            population.Add(SpawnCar(AccordNeuralNetwork.Copy(nn)));
 
         generation = 0; // rodar como geração 0 isolada
     }
